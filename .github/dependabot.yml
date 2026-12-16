@@ -10,7 +10,7 @@ updates:
       actions:
         patterns: ["*"]
   - package-ecosystem: nuget
-    directories: ["/RemovePuppyfishKittyfish", "/tests/RemovePuppyfishKittyfish.Tests"]
+    directories: ["/RudeDialogueChoices", "/tests/RudeDialogueChoices.Tests"]
     schedule:
       interval: weekly
     cooldown:

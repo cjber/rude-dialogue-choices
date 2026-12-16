@@ -1,0 +1,10 @@
+{
+  "Name": "Rude Dialogue Choices",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "After your first chat of the day, answer villagers politely, dismissively or rudely, with friendship effects.",
+  "UniqueID": "cjber.RudeDialogueChoices",
+  "EntryDll": "RudeDialogueChoices.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}

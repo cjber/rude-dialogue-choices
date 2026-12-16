@@ -1,0 +1,23 @@
+{
+  "question": "How do you answer {{name}}?",
+
+  "reply.Polite.0": "Nice talking with you!",
+  "reply.Polite.1": "Thanks, have a great day.",
+  "reply.Polite.2": "Always a pleasure.",
+  "reply.Dismissive.0": "Uh huh. Whatever.",
+  "reply.Dismissive.1": "Sorry, I'm busy.",
+  "reply.Dismissive.2": "Can we not do this right now?",
+  "reply.Rude.0": "Do you ever stop talking?",
+  "reply.Rude.1": "Nobody asked you.",
+  "reply.Rude.2": "Ugh. Go bother someone else.",
+
+  "reaction.Polite.0": "You too, @!",
+  "reaction.Polite.1": "Thanks, @. See you around.",
+  "reaction.Polite.2": "That's sweet of you to say.",
+  "reaction.Dismissive.0": "Oh... okay. I'll let you get back to it, then.",
+  "reaction.Dismissive.1": "Right. Sorry for keeping you.",
+  "reaction.Dismissive.2": "I was only trying to be friendly...",
+  "reaction.Rude.0": "Excuse me?! There's no need to be so rude.",
+  "reaction.Rude.1": "Wow. I'll remember that, @.",
+  "reaction.Rude.2": "Hmph! Fine. I won't bother you again."
+}

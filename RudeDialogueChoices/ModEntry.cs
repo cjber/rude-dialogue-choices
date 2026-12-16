@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
@@ -14,11 +13,8 @@ namespace RudeDialogueChoices
 
         private ModConfig config = new();
 
-        /// <summary>Villagers already offered (or skipped by chance) today, per local player.</summary>
-        private readonly PerScreen<HashSet<string>> handledToday = new(() => new HashSet<string>());
-
-        /// <summary>Villagers talked to today who are waiting for the reply prompt once the dialogue closes.</summary>
-        private readonly PerScreen<HashSet<string>> pending = new(() => new HashSet<string>());
+        /// <summary>Villagers already handled today, per local player.</summary>
+        private readonly PerScreen<DailyReplyTracker> tracker = new(() => new DailyReplyTracker());
 
         public override void Entry(IModHelper helper)
         {
@@ -29,8 +25,7 @@ namespace RudeDialogueChoices
 
         private void OnDayStarted(object? sender, DayStartedEventArgs e)
         {
-            this.handledToday.Value.Clear();
-            this.pending.Value.Clear();
+            this.tracker.Value.Reset();
         }
 
         private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -41,19 +36,19 @@ namespace RudeDialogueChoices
             Farmer player = Game1.player;
             foreach (NPC npc in Game1.currentLocation.characters)
             {
-                if (!npc.IsVillager || !npc.CanSocialize || this.handledToday.Value.Contains(npc.Name) || this.pending.Value.Contains(npc.Name))
+                if (!npc.IsVillager || !npc.CanSocialize)
                     continue;
                 if (player.friendshipData.TryGetValue(npc.Name, out Friendship friendship) && friendship.TalkedToToday)
-                    this.pending.Value.Add(npc.Name);
+                    this.tracker.Value.ObserveTalked(npc.Name);
             }
 
             // Wait until the villager's own dialogue has fully closed and the player is free.
-            if (this.pending.Value.Count == 0 || Game1.activeClickableMenu != null || !Context.CanPlayerMove || Game1.eventUp || Game1.dialogueUp)
+            if (!this.tracker.Value.HasPending || Game1.activeClickableMenu != null || !Context.CanPlayerMove || Game1.eventUp || Game1.dialogueUp)
                 return;
 
-            string name = this.pending.Value.First();
-            this.pending.Value.Remove(name);
-            this.handledToday.Value.Add(name);
+            string? name = this.tracker.Value.TakeNext();
+            if (name is null)
+                return;
 
             NPC? speaker = Game1.currentLocation.characters.FirstOrDefault(c => c.Name == name);
             if (speaker is null)

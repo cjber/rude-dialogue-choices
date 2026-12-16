@@ -17,6 +17,43 @@ public class ReplyRulesTests
     }
 
     [Fact]
+    public void DefaultConfigMatchesDocumentedValues()
+    {
+        var config = new ModConfig();
+        Assert.True(config.Enabled);
+        Assert.Equal(1.0, config.ChanceToAsk);
+        Assert.Equal(0, config.PoliteFriendship);
+        Assert.Equal(-40, config.DismissiveFriendship);
+        Assert.Equal(-100, config.RudeFriendship);
+        Assert.True(config.ShowEmote);
+        Assert.Empty(config.ExcludedNpcs);
+    }
+
+    [Fact]
+    public void ReplyChoicesAreThreeTonesInOrder()
+    {
+        Assert.Equal(new[] { ReplyTone.Polite, ReplyTone.Dismissive, ReplyTone.Rude }, ReplyRules.Tones.ToArray());
+    }
+
+    [Fact]
+    public void TrackerAsksEachVillagerOncePerDay()
+    {
+        var tracker = new DailyReplyTracker();
+        Assert.True(tracker.ObserveTalked("Abigail"));
+        Assert.False(tracker.ObserveTalked("Abigail"));
+        Assert.True(tracker.HasPending);
+        Assert.Equal("Abigail", tracker.TakeNext());
+        Assert.False(tracker.HasPending);
+        Assert.Null(tracker.TakeNext());
+        Assert.False(tracker.ObserveTalked("Abigail"));
+
+        Assert.True(tracker.ObserveTalked("Sam"));
+        tracker.Reset();
+        Assert.False(tracker.HasPending);
+        Assert.True(tracker.ObserveTalked("Abigail"));
+    }
+
+    [Fact]
     public void FriendshipDeltaUsesConfig()
     {
         var config = new ModConfig { PoliteFriendship = 10, DismissiveFriendship = -5, RudeFriendship = -250 };

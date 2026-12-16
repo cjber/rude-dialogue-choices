@@ -10,5 +10,5 @@ if [ "${SKIP_MOD_BUILD:-0}" = "1" ]; then
   exit 0
 fi
 
-dotnet build RudeDialogueChoices -c Release --nologo -v quiet
+dotnet build RudeDialogueChoices -c Release --nologo -v quiet ${GAME_PATH:+-p:GamePath="$GAME_PATH"}
 scripts/package.sh

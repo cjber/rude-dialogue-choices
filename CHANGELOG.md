@@ -4,7 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [1.0.0]
+### Changed
+
+- The mod now requires SMAPI 4.5.2 or later, matching Stardew Valley 1.6.15.
+
+## [1.0.0] - 2026-12-16
 
 ### Added
 

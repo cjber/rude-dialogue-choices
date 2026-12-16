@@ -1,8 +1,13 @@
 # Rude Dialogue Choices
 
-A Stardew Valley mod that lets you answer villagers politely, dismissively or rudely. After your first chat of the day with a villager, you pick a reply. Rude and dismissive replies cost friendship, and the villager reacts with a hurt or angry line, portrait and emote.
+[![CI](https://github.com/cjber/rude-dialogue-choices/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/rude-dialogue-choices/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/cjber/rude-dialogue-choices)](https://github.com/cjber/rude-dialogue-choices/releases)
+
+Rude Dialogue Choices adds a reply prompt after your first chat of the day with each villager in Stardew Valley. Answer politely, dismissively or rudely, and the villager reacts while friendship changes by the amount each reply sets.
 
 ![Reply choices after talking to Lewis](docs/screenshots/reply-choices.png)
+
+*The three reply choices after talking to Lewis.*
 
 ## Prerequisites
 
@@ -21,17 +26,19 @@ Talk to any villager. When their dialogue closes, choose a reply:
 
 | Reply | Default friendship | Villager reaction |
 | --- | --- | --- |
-| Polite | 0 | Happy line |
-| Dismissive | -40 | Sad line and sad emote |
-| Rude | -100 | Angry line and angry emote |
+| Polite | 0 | Happy line and portrait |
+| Dismissive | -40 | Sad line and portrait, with a sad emote |
+| Rude | -100 | Angry line and portrait, with an angry emote |
 
-One heart is 250 points. Each villager asks once per day.
+One heart is 250 points. Each villager asks once per day, and the reply and reaction lines vary by villager and day.
 
 ![Lewis reacting to a rude reply](docs/screenshots/rude-reaction.png)
 
+*Lewis reacts to a rude reply.*
+
 ## Configuration
 
-Run the game once to create `Mods/RudeDialogueChoices/config.json`:
+Run the game once to create `Mods/RudeDialogueChoices/config.json`, then restart the game after editing it:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -43,17 +50,27 @@ Run the game once to create `Mods/RudeDialogueChoices/config.json`:
 | `ShowEmote` | `true` | Shows a sad or angry emote after a dismissive or rude reply. |
 | `ExcludedNpcs` | `[]` | Internal NPC names that never get reply choices, for example `["Krobus"]`. |
 
-Text lives in `i18n/default.json`, so translations can be added as `i18n/<locale>.json`.
+## Compatibility
+
+Works in single-player and multiplayer. Install the mod on each computer that joins the save so every player gets reply choices; each player answers for their own chat and friendship change.
+
+It adds no items and stores no save data, so removing the mod leaves saves loadable.
 
 ## Development
 
+Needs the .NET 6 and 8 SDKs. Building the mod also needs a local Stardew Valley install with SMAPI; set `GAME_PATH` if the game is not in the default Steam location.
+
 ```sh
-scripts/gate.sh                  # tests, mod build (needs a local game install) and dist/rude-dialogue-choices.zip
-SKIP_MOD_BUILD=1 scripts/gate.sh # tests only
+scripts/gate.sh                  # tests, mod build and dist/rude-dialogue-choices.zip
+SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
 ```
 
-The game install path is set by `GamePath` in `RudeDialogueChoices/RudeDialogueChoices.csproj`.
+The reply rules live in `Core/` and are compiled into both the mod and the xunit tests. Reply and reaction text lives in `RudeDialogueChoices/i18n/default.json`, and translations can be added as `RudeDialogueChoices/i18n/<locale>.json`. See [AGENTS.md](AGENTS.md) for commands and [THIRD_PARTY.md](THIRD_PARTY.md) for credits.
 
-## License
+## Contributing
+
+Read [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md). Report security problems privately as [SECURITY](https://github.com/cjber/.github/blob/main/SECURITY.md) describes. Issues and questions go on the [issue tracker](https://github.com/cjber/rude-dialogue-choices/issues).
+
+## Licence
 
 [MIT](LICENSE)

@@ -2,5 +2,37 @@
   "name": "Rude Dialogue Choices",
   "summary": "Answer villagers politely, dismissively or rudely after your first chat of the day. Every villager replies in their own voice, with personality-based friendship changes and festival and heart-event lines.",
   "categories": ["Gameplay", "Miscellaneous"],
-  "game_versions": ["1.6.15"]
+  "game_versions": ["1.6.15"],
+  "gallery": [
+    {
+      "file": "docs/screenshots/reply-choices.png",
+      "title": "Reply choices",
+      "description": "The three reply choices after talking to Lewis: polite, dismissive or rude."
+    },
+    {
+      "file": "docs/screenshots/rude-reaction.png",
+      "title": "A rude reply",
+      "description": "Lewis answers a rude reply in his own voice, with his portrait and an angry emote."
+    },
+    {
+      "file": "docs/screenshots/close-reaction.png",
+      "title": "Close relationship reactions",
+      "description": "Abigail, the farmer's dating partner, answers a rude reply with her own close relationship line."
+    },
+    {
+      "file": "docs/screenshots/heart-event-variant.png",
+      "title": "Heart-event replies",
+      "description": "After Haley's heart event on the Beach, the next reply uses her heart-event lines."
+    },
+    {
+      "file": "docs/screenshots/festival-variant.png",
+      "title": "Festival replies",
+      "description": "Sam's festival reply choices during the Egg Festival."
+    },
+    {
+      "file": "docs/screenshots/gmcm-settings.png",
+      "title": "Settings",
+      "description": "The Rude Dialogue Choices page in Generic Mod Config Menu."
+    }
+  ]
 }

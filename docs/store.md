@@ -32,9 +32,9 @@ Each villager also has a personality that adjusts friendship with the Personalit
 
 On festival days, your first chat with a villager during the festival uses festival reply choices and reactions written for that villager. When a villager's heart event finishes, your next reply to them that day uses their heart-event lines.
 
-![Penny reacts after her heart event](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/heart-event-variant.png)
+![Haley reacts after her heart event](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/heart-event-variant.png)
 
-*Penny's heart-event reaction after talking to her in Town.*
+*Haley's heart-event reaction on the Beach: Wow. I actually try to be real with you and you say that?*
 
 ![Sam's festival replies at the Egg Festival](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/festival-variant.png)
 

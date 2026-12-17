@@ -7,7 +7,7 @@ SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that adds polite, 
 - Setup: .NET 8 SDK for the tests, plus the .NET 6 SDK and a local Stardew Valley install with SMAPI for the mod build (`GAME_PATH` overrides the detected game path).
 - Gate (tests, build mod, package `dist/`): `scripts/gate.sh`
 - Tests only (no game install needed): `SKIP_MOD_BUILD=1 scripts/gate.sh`
-- Capture and SMAPI harness: `scripts/capture.sh` runs the mod and the test-only `tests/capture/` helper on Xvfb with a repo-local profile and fixed test save, checks reply lines, friendship changes, heart-event state and festival lines, and rebuilds `docs/screenshots/`. It also dumps the emote sheet used by `scripts/icon.py` for `media/icon-400.png`.
+- Capture and SMAPI harness: `scripts/capture.sh` runs the mod and the test-only `tests/capture/` helper on Xvfb with a repo-local profile and fixed test save, checks reply lines, friendship changes, heart-event state and festival lines, and rebuilds `docs/screenshots/`.
 - Release: bump `Version` in `RudeDialogueChoices/manifest.json` and `RudeDialogueChoices/RudeDialogueChoices.csproj`, move the `CHANGELOG.md` entries under the new version, run the gate, push a signed `vX.Y.Z` tag to `main`, then attach `dist/rude-dialogue-choices.zip` to the GitHub release with `gh release upload`.
 
 ## Conventions

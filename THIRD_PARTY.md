@@ -1,6 +1,6 @@
 # Third-party notices
 
-Rude Dialogue Choices ships no borrowed code, data or art. The mod code and reply lines are original work for this project. The screenshots show Stardew Valley game art at runtime, and the icon is composed from Stardew Valley emote sprites dumped from the installed game by `scripts/icon.py`; no game files are redistributed.
+Rude Dialogue Choices ships no borrowed code, data or art. The mod code and reply lines are original work for this project. The screenshots show Stardew Valley game art at runtime, and the icon is original pixel art drawn by `scripts/icon.py`; no game files are redistributed.
 
 It builds against and runs on:
 

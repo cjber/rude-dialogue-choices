@@ -4,7 +4,21 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [ -z "${RDC_CAPTURE_XVFB:-}" ]; then
-  exec xvfb-run -a -s "-screen 0 ${RDC_CAPTURE_SCREEN:-1600x900x24}" env RDC_CAPTURE_XVFB=1 SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null "$0" "$@"
+  # Run the whole capture under its own Xvfb, and forward INT and TERM so nothing outlives this script.
+  setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 ${RDC_CAPTURE_SCREEN:-1600x900x24}" env RDC_CAPTURE_XVFB=1 SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null "$0" "$@" &
+  child=$!
+  stop() {
+    trap - EXIT INT TERM
+    kill -TERM -- "-$child" 2>/dev/null || true
+    wait "$child" 2>/dev/null || true
+  }
+  trap 'stop; exit 130' INT
+  trap 'stop; exit 143' TERM
+  trap stop EXIT
+  rc=0
+  wait "$child" || rc=$?
+  trap - EXIT INT TERM
+  exit "$rc"
 fi
 
 GAME_PATH="${GAME_PATH:-$HOME/.local/share/Steam/steamapps/common/Stardew Valley}"
@@ -28,7 +42,6 @@ GMCM="$CACHE/gmcm/GenericModConfigMenu"
 SHOTS="$CACHE/capture-shots"
 LOG="$CACHE/capture.log"
 FIFO="$CACHE/capture-stdin"
-TEXTURES="$CACHE/capture-textures"
 
 mkdir -p "$CACHE"
 
@@ -57,9 +70,9 @@ fi
 "$DOTNET" build RudeDialogueChoices -c Release --nologo -v q -p:GamePath="$GAME_PATH"
 "$DOTNET" build tests/capture/RudeDialogueChoices.Capture -c Release --nologo -v q -p:GamePath="$GAME_PATH"
 
-rm -rf "$MODS" "$DATA" "$SHOTS" "$TEXTURES"
+rm -rf "$MODS" "$DATA" "$SHOTS"
 mkdir -p "$MODS/RudeDialogueChoices" "$MODS/RudeDialogueChoicesCapture" "$MODS/GenericModConfigMenu" \
-  "$DATA/StardewValley/Saves" "$SHOTS" "$TEXTURES"
+  "$DATA/StardewValley/Saves" "$SHOTS"
 out=RudeDialogueChoices/bin/Release/net6.0
 cp "$out/RudeDialogueChoices.dll" RudeDialogueChoices/manifest.json "$MODS/RudeDialogueChoices/"
 cp -a RudeDialogueChoices/i18n "$MODS/RudeDialogueChoices/"
@@ -74,11 +87,8 @@ mkfifo "$FIFO"
 export XDG_CONFIG_HOME="$DATA"
 export RDC_CAPTURE_SAVE="$SAVE_SLOT"
 export RDC_CAPTURE_OUT="$SHOTS"
-export RDC_CAPTURE_TEXTURES="$TEXTURES"
 
-setsid "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
-pid=$!
-exec 3>"$FIFO"
+pid=""
 cleanup() {
   exec 3>&- 2>/dev/null || true
   if kill -0 "$pid" 2>/dev/null; then
@@ -88,7 +98,13 @@ cleanup() {
   fi
   rm -f "$FIFO"
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap "exit 130" INT
+trap "exit 143" TERM
+setsid "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
+pid=$!
+exec 3>"$FIFO"
+
 
 win=""
 for _ in $(seq 1 60); do
@@ -98,6 +114,11 @@ for _ in $(seq 1 60); do
     && xdotool windowsize "$candidate" 1600 900 2>/dev/null; then
     win="$candidate"
     break
+  fi
+  if grep -qE 'Failed to create graphics device|Invalid MIT-MAGIC-COOKIE|Unable to initialize SDL|XOpenDisplay' "$LOG" 2>/dev/null; then
+    echo "capture: game could not open a display" >&2
+    tail -20 "$LOG" >&2
+    exit 1
   fi
   if ! kill -0 "$pid" 2>/dev/null; then break; fi
   sleep 1
@@ -118,7 +139,7 @@ for _ in $(seq 1 240); do
   sleep 1
 done
 
-if grep -E '\[Rude Dialogue Choices\] (ERROR|FATAL)|\[Rude Dialogue Choices Capture\] (ERROR|FATAL|.*failed|.*Exception)' "$LOG"; then
+if grep -E '^\[[0-9:]+ (ERROR|FATAL) +Rude Dialogue Choices' "$DATA/StardewValley/ErrorLogs/SMAPI-latest.txt"; then
   echo "capture: SMAPI reported an error" >&2
   exit 1
 fi

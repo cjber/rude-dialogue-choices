@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -23,16 +22,15 @@ public sealed class CaptureMod : Mod
 
     private readonly string? saveSlot = Environment.GetEnvironmentVariable("RDC_CAPTURE_SAVE");
     private readonly string? outputDir = Environment.GetEnvironmentVariable("RDC_CAPTURE_OUT");
-    private readonly string? textureDir = Environment.GetEnvironmentVariable("RDC_CAPTURE_TEXTURES");
 
     private DateTime titleSeenAt;
     private bool loadRequested;
     private bool saveLoaded;
-    private bool texturesDumped;
     private int step;
     private DateTime stepAt;
     private DateTime waitDeadline;
     private int friendshipBeforeAnswer;
+    private bool raiseCamera;
 
     public override void Entry(IModHelper helper)
     {
@@ -50,6 +48,10 @@ public sealed class CaptureMod : Mod
 
     private void OnUpdateTicked()
     {
+        // The software cursor is drawn by the game itself and would sit in every screenshot.
+        Game1.options.hardwareCursor = true;
+        this.HoldCamera();
+
         if (!this.loadRequested && this.saveSlot is not null && Game1.activeClickableMenu is TitleMenu)
         {
             if (this.titleSeenAt == default)
@@ -121,7 +123,7 @@ public sealed class CaptureMod : Mod
                 this.WaitForReaction("Lewis", 6);
                 break;
             case 6:
-                this.LogReaction("Lewis", "Ahem. I'll pretend I didn't hear that.");
+                this.LogReaction("Lewis", "Ahem. I'll pretend I didn't hear that.", angryEmote: true);
                 this.CheckFriendship("Lewis", -140);
                 this.TakeScreenshot("rude-reaction");
                 this.CloseDialogue();
@@ -168,6 +170,11 @@ public sealed class CaptureMod : Mod
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
                 break;
             case 13:
+                this.WarpToHeartEvent();
+                this.step = 131;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.5);
+                break;
+            case 131:
                 this.StartHeartEvent();
                 this.step = 14;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
@@ -182,12 +189,12 @@ public sealed class CaptureMod : Mod
                 this.WaitForHeartEventFinished();
                 break;
             case 16:
-                this.PreparePennyScene();
+                this.PrepareHaleyScene();
                 this.step = 17;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 17:
-                this.StartChat("Penny");
+                this.StartChat("Haley");
                 this.step = 18;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.2);
                 break;
@@ -198,26 +205,26 @@ public sealed class CaptureMod : Mod
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(200);
                 break;
             case 19:
-                this.WaitForQuestion("Penny", 20);
+                this.WaitForQuestion("Haley", 20);
                 break;
             case 20:
-                this.LogQuestion("Penny", new[]
+                this.LogQuestion("Haley", new[]
                 {
-                    "Thank you for sharing that with me, Penny.",
-                    "That's a lot to hold onto.",
-                    "You should stop reading so many novels."
+                    "Thanks for showing me that, Haley.",
+                    "That's a lot of feelings.",
+                    "Don't get sappy on me."
                 });
-                this.friendshipBeforeAnswer = this.FriendshipPoints("Penny");
+                this.friendshipBeforeAnswer = this.FriendshipPoints("Haley");
                 this.AnswerQuestion("Rude");
                 this.step = 21;
                 this.waitDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(6);
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(200);
                 break;
             case 21:
-                this.WaitForReaction("Penny", 22);
+                this.WaitForReaction("Haley", 22);
                 break;
             case 22:
-                this.LogReaction("Penny", "Maybe. But the stories help me see the world.");
+                this.LogReaction("Haley", "Wow. I actually try to be real with you and you say that?");
                 this.TakeScreenshot("heart-event-variant");
                 this.CloseDialogue();
                 this.step = 23;
@@ -229,12 +236,22 @@ public sealed class CaptureMod : Mod
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
                 break;
             case 24:
+                this.ShowTopConfigRows();
+                this.step = 241;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                break;
+            case 241:
                 this.TakeScreenshot("gmcm-settings");
                 this.CloseDialogue();
                 this.step = 25;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
                 break;
             case 25:
+                Game1.warpFarmer("Town", 42, 74, 0);
+                this.step = 251;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.5);
+                break;
+            case 251:
                 this.PrepareFestival();
                 this.step = 26;
                 this.waitDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(20);
@@ -285,8 +302,25 @@ public sealed class CaptureMod : Mod
         }
     }
 
+    // Dialogue boxes cover the lower third of the screen, so keep the farmer and the villager in the upper part.
+    private void HoldCamera()
+    {
+        GameLocation? location = Game1.currentLocation;
+        bool hold = this.raiseCamera && location is not null && !Game1.eventUp;
+        Game1.viewportFreeze = hold;
+        if (location is null || !hold)
+            return;
+        const int raise = 170;
+        Vector2 at = Game1.player.Position;
+        int x = (int)at.X + 32 - Game1.viewport.Width / 2;
+        int y = (int)at.Y + 32 - Game1.viewport.Height / 2 + raise;
+        Game1.viewport.X = Math.Clamp(x, 0, Math.Max(0, location.map.DisplayWidth - Game1.viewport.Width));
+        Game1.viewport.Y = Math.Clamp(y, 0, Math.Max(0, location.map.DisplayHeight - Game1.viewport.Height));
+    }
+
     private void PrepareWorld()
     {
+        this.raiseCamera = true;
         Game1.timeOfDay = 1000;
         Game1.currentSeason = "spring";
         Game1.dayOfMonth = 4;
@@ -301,13 +335,6 @@ public sealed class CaptureMod : Mod
         ClearHud();
         Game1.player.modData.Remove(DayStateKey);
         Game1.player.modData.Remove(HeartEventStateKey);
-
-        if (!this.texturesDumped)
-        {
-            this.texturesDumped = true;
-            this.DumpTexture("TileSheets/emotes", "emotes");
-            this.DumpTexture("LooseSprites/Cursors_1_6", "cursors_1_6");
-        }
 
         this.ResetFriendship("Lewis", FriendshipStatus.Friendly, 500);
         this.ResetFriendship("Abigail", FriendshipStatus.Friendly, 500);
@@ -332,33 +359,37 @@ public sealed class CaptureMod : Mod
         NPC abigail = this.RequireNpc("Abigail");
         Game1.warpCharacter(abigail, "Town", new Point(41, 72));
         abigail.Halt();
-        abigail.faceDirection(2);
-        Game1.warpFarmer("Town", 41, 73, 0);
-        Game1.player.FacingDirection = 0;
+        abigail.faceDirection(3);
+        Game1.warpFarmer("Town", 40, 72, 1);
+        Game1.player.FacingDirection = 1;
         Friendship friendship = Game1.player.friendshipData["Abigail"];
         this.Monitor.Log(
             $"prepared close relationship scene at Town {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}; abigail={abigail.currentLocation?.NameOrUniqueName} {abigail.TilePoint.X},{abigail.TilePoint.Y} status={friendship.Status} dating={friendship.IsDating()}",
             LogLevel.Info);
     }
 
-    private void StartHeartEvent()
+    private void WarpToHeartEvent()
     {
         CloseOverlays();
         ClearHud();
-        this.ResetFriendship("Penny", FriendshipStatus.Friendly, 500);
-        Game1.warpFarmer("Town", 42, 74, 0);
-        GameLocation town = Game1.currentLocation;
-        Event? heartEvent = town.findEventById("34");
+        this.ResetFriendship("Haley", FriendshipStatus.Friendly, 500);
+        Game1.warpFarmer("Beach", 35, 8, 2);
+    }
+
+    private void StartHeartEvent()
+    {
+        GameLocation beach = Game1.currentLocation;
+        Event? heartEvent = beach.findEventById("13");
         if (heartEvent is null)
         {
-            this.Monitor.Log("could not find Town heart event 34", LogLevel.Error);
+            this.Monitor.Log("could not find Beach heart event 13", LogLevel.Error);
             Environment.Exit(1);
             return;
         }
         this.Monitor.Log(
             $"starting heart event id={heartEvent.id} asset={heartEvent.fromAssetName} isFestival={heartEvent.isFestival}",
             LogLevel.Info);
-        town.startEvent(heartEvent);
+        beach.startEvent(heartEvent);
     }
 
     private void EndHeartEvent()
@@ -380,9 +411,9 @@ public sealed class CaptureMod : Mod
         {
             string saved = Game1.player.modData.TryGetValue(HeartEventStateKey, out string value) ? value : "";
             this.Monitor.Log($"heart event finished; heartState='{saved}' eventUp={Game1.eventUp} location={Game1.currentLocation?.NameOrUniqueName} time={Game1.timeOfDay}", LogLevel.Info);
-            if (!saved.Contains("Penny"))
+            if (!saved.Contains("Haley"))
             {
-                this.Monitor.Log("heart event state did not record Penny", LogLevel.Error);
+                this.Monitor.Log("heart event state did not record Haley", LogLevel.Error);
                 Environment.Exit(1);
                 return;
             }
@@ -400,24 +431,25 @@ public sealed class CaptureMod : Mod
         this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(200);
     }
 
-    private void PreparePennyScene()
+    private void PrepareHaleyScene()
     {
         ClearHud();
         CloseOverlays();
         Game1.warpCharacter(this.RequireNpc("Abigail"), "SeedShop", new Point(6, 5));
-        NPC penny = this.RequireNpc("Penny");
-        Game1.warpCharacter(penny, "Town", new Point(41, 72));
-        penny.Halt();
-        penny.faceDirection(2);
-        Game1.warpFarmer("Town", 41, 73, 0);
-        Game1.player.FacingDirection = 0;
+        NPC haley = this.RequireNpc("Haley");
+        Game1.warpCharacter(haley, "Beach", new Point(35, 12));
+        haley.Halt();
+        haley.faceDirection(3);
+        Game1.warpFarmer("Beach", 34, 12, 1);
+        Game1.player.FacingDirection = 1;
         this.Monitor.Log(
-            $"prepared heart-event scene at Town {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}; penny={penny.currentLocation?.NameOrUniqueName} {penny.TilePoint.X},{penny.TilePoint.Y}",
+            $"prepared heart-event scene at Beach {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}; haley={haley.currentLocation?.NameOrUniqueName} {haley.TilePoint.X},{haley.TilePoint.Y}",
             LogLevel.Info);
     }
 
     private void PrepareFestival()
     {
+        this.raiseCamera = false;
         ClearHud();
         CloseOverlays();
         this.ResetFriendship("Sam", FriendshipStatus.Friendly, 500);
@@ -452,9 +484,10 @@ public sealed class CaptureMod : Mod
                 $"festival ready; location={Game1.currentLocation?.NameOrUniqueName} eventUp={Game1.eventUp} eventId={readyEvent.id} canMove={Context.CanPlayerMove} sam={sam.TilePoint.X},{sam.TilePoint.Y} actors={readyEvent.actors.Count} characters={Game1.currentLocation?.characters.Count} samSocial={sam.IsVillager}/{sam.CanSocialize}",
                 LogLevel.Info);
             sam.Halt();
-            Game1.player.Position = new Vector2(sam.Position.X, sam.Position.Y + 64f);
+            sam.faceDirection(3);
+            Game1.player.Position = new Vector2(sam.Position.X - 64f, sam.Position.Y);
             Game1.player.Halt();
-            Game1.player.faceDirection(0);
+            Game1.player.faceDirection(1);
             this.step = 27;
             this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.5);
             return;
@@ -594,7 +627,7 @@ public sealed class CaptureMod : Mod
         box.closeDialogue();
     }
 
-    private void LogReaction(string name, string expected)
+    private void LogReaction(string name, string expected, bool angryEmote = false)
     {
         if (Game1.activeClickableMenu is not DialogueBox box || box.isQuestion)
         {
@@ -609,6 +642,12 @@ public sealed class CaptureMod : Mod
         if (line != rendered)
         {
             this.Monitor.Log($"unexpected reaction for {name}: expected '{rendered}', got '{line}'", LogLevel.Error);
+            Environment.Exit(1);
+        }
+        // Vanilla emote 12 is the angry bubble the mod shows after a rude reply.
+        if (angryEmote && !(npc is { isEmoting: true, CurrentEmote: 12 }))
+        {
+            this.Monitor.Log($"the angry emote is not showing for {name}", LogLevel.Error);
             Environment.Exit(1);
         }
     }
@@ -691,24 +730,57 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log($"closed dialogue; activeMenu={Game1.activeClickableMenu?.GetType().Name ?? "none"} dialogueUp={Game1.dialogueUp}", LogLevel.Info);
     }
 
-    private void DumpTexture(string assetName, string fileName)
+    /// <summary>
+    /// Scrolls the open config page to its top and hides the rows the table would only show partly,
+    /// so every visible row is whole. Everything shown is the real menu.
+    /// </summary>
+    private void ShowTopConfigRows()
     {
-        if (string.IsNullOrWhiteSpace(this.textureDir))
-            return;
+        IClickableMenu menu = Game1.activeClickableMenu ?? throw new InvalidOperationException("config menu is not open");
+        object table = Member(menu, "Table");
+        object scrollbar = Member(table, "Scrollbar");
+        Member(scrollbar, "TopRow", 0);
 
-        try
+        var rows = (System.Collections.IEnumerable)Member(table, "Rows");
+        float tableTop = ((Vector2)Member(table, "Position")).Y;
+        float tableBottom = tableTop + ((Vector2)Member(table, "Size")).Y;
+        foreach (Array row in rows)
         {
-            Directory.CreateDirectory(this.textureDir);
-            Texture2D texture = this.Helper.GameContent.Load<Texture2D>(assetName);
-            string path = Path.Combine(this.textureDir, fileName + ".png");
-            using FileStream stream = File.Create(path);
-            texture.SaveAsPng(stream, texture.Width, texture.Height);
-            this.Monitor.Log($"saved texture {assetName} ({texture.Width}x{texture.Height}) to {path}", LogLevel.Info);
+            foreach (object element in row)
+            {
+                // Table.Update moves the rows every tick, so the test runs against the live layout.
+                Member(element, "ForceHide", (Func<bool>)(() =>
+                {
+                    float y = ((Vector2)Member(element, "Position")).Y;
+                    return y < tableTop || y + (int)Member(element, "Height") > tableBottom;
+                }));
+            }
         }
-        catch (Exception ex)
+    }
+
+    private static object Member(object target, string name, object? set = null)
+    {
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        Type? type = target.GetType();
+        while (type is not null)
         {
-            this.Monitor.Log($"texture dump failed for {assetName}: {ex}", LogLevel.Warn);
+            System.Reflection.FieldInfo? field = type.GetField(name, flags | System.Reflection.BindingFlags.DeclaredOnly);
+            if (field is not null)
+            {
+                if (set is not null)
+                    field.SetValue(target, set);
+                return field.GetValue(target)!;
+            }
+            System.Reflection.PropertyInfo? property = type.GetProperty(name, flags | System.Reflection.BindingFlags.DeclaredOnly);
+            if (property is not null)
+            {
+                if (set is not null)
+                    property.SetValue(target, set);
+                return property.GetValue(target)!;
+            }
+            type = type.BaseType;
         }
+        throw new InvalidOperationException($"{target.GetType().Name} has no member {name}");
     }
 
     private void TakeScreenshot(string name)

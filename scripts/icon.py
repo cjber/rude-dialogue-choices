@@ -1,49 +1,67 @@
 #!/usr/bin/env python3
-"""Compose media/icon-400.png from Stardew Valley emote sprites.
+"""Build media/icon-400.png as hand-placed 25x25 pixel art scaled 16x with nearest neighbour.
 
-Reads TileSheets/emotes dumped by scripts/capture.sh, crops the angry, sad
-and happy emote bubbles (16x16 each) and places them on a solid background
-sampled from the game's UI palette, scaled 6x with nearest-neighbour sampling.
+The icon is one subject on a plain background: a speech bubble with an angry scribble in it.
+Run: python3 scripts/icon.py
 """
-import sys
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SHEET = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".cache" / "capture-textures" / "emotes.png"
 OUT = ROOT / "media" / "icon-400.png"
-BACKGROUND = (102, 60, 39, 255)
-COLUMNS = 4
-SPRITE_SIZE = 16
-SCALE = 6
-EMOTES = (12, 28, 32)
+SCALE = 16
 
+PALETTE = {
+    ".": (102, 60, 39, 255),     # plain brown background
+    "k": (58, 30, 20, 255),      # bubble outline
+    "w": (255, 246, 225, 255),   # bubble fill
+    "g": (214, 196, 170, 255),   # bubble shade
+    "r": (196, 58, 48, 255),     # scribble
+}
 
-def emote(sheet: Image.Image, emote_id: int) -> Image.Image:
-    x = (emote_id % COLUMNS) * SPRITE_SIZE
-    y = (emote_id // COLUMNS) * SPRITE_SIZE
-    cell = sheet.crop((x, y, x + SPRITE_SIZE, y + SPRITE_SIZE))
-    return cell.resize((SPRITE_SIZE * SCALE, SPRITE_SIZE * SCALE), Image.NEAREST)
+BUBBLE = [
+    ".........................",
+    ".........................",
+    ".........................",
+    "...kkkkkkkkkkkkkkkkkkk...",
+    "..kwwwwwwwwwwwwwwwwwwwk..",
+    ".kwwwwwwwwwwwwwwwwwwwwwk.",
+    ".kwwwwwwwwwwwwwwwwwwwwwk.",
+    ".kwwwwwrrwwwwrrwwwwwwwwk.",
+    ".kwwwwwrrwwwwrrwwwwrrwwk.",
+    ".kwwwwrrrrwwrrrrwwwrrwwk.",
+    ".kwwwwrrrrwwrrrrwwrrwwwk.",
+    ".kwwwrrwwrrrrwwrrwrrwwwk.",
+    ".kwwwrrwwrrrrwwrrrrwwwwk.",
+    ".kwwrrwwwwrrwwwwrrrwwwwk.",
+    ".kwwrrwwwwrrwwwwrrwwwwwk.",
+    ".kwwwwwwwwwwwwwwwwwwwwwk.",
+    ".kwwwwwwwwwwwwwwwwwwwwwk.",
+    ".kwwwwwwwwwwwwwwwwwwwwwk.",
+    "..kgggggggggggggggggggk..",
+    "...kkwwwwwkkkkkkkkkkkk...",
+    "....kwwwwwk..............",
+    ".....kwwwk...............",
+    ".....kwwk................",
+    "......kk.................",
+    ".........................",
+]
 
 
 def main() -> None:
-    if not SHEET.exists():
-        raise SystemExit(f"missing game texture {SHEET}; run scripts/capture.sh first")
+    size = len(BUBBLE)
+    if any(len(row) != size for row in BUBBLE):
+        raise SystemExit("the icon grid must be square")
 
-    sheet = Image.open(SHEET).convert("RGBA")
-    size = SPRITE_SIZE * SCALE
-    gap = 28
-    icon = Image.new("RGBA", (size * 3 + gap * 4, 400), BACKGROUND)
-    y = (icon.height - size) // 2
-    for index, emote_id in enumerate(EMOTES):
-        x = gap + index * (size + gap)
-        icon.alpha_composite(emote(sheet, emote_id), (x, y))
-
+    canvas = Image.new("RGBA", (size, size))
+    for y, row in enumerate(BUBBLE):
+        for x, cell in enumerate(row):
+            canvas.putpixel((x, y), PALETTE[cell])
     OUT.parent.mkdir(exist_ok=True)
+    icon = canvas.resize((size * SCALE, size * SCALE), Image.NEAREST)
     icon.save(OUT)
-    colors = len(icon.getcolors(maxcolors=1_000_000) or [])
-    print(f"Wrote {OUT} with {colors} colours")
+    print(f"Wrote {OUT} ({icon.width}x{icon.height}, {len(icon.getcolors(1000000))} colours)")
 
 
 if __name__ == "__main__":

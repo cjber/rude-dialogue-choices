@@ -50,9 +50,9 @@ On festival days, your first chat with a villager during the festival uses festi
 
 When a villager's heart event finishes, your next reply to that villager that day uses their heart-event reply choices and reactions. Group events give the heart-event lines to each villager named in the event's friendship conditions.
 
-![Penny reacts after her heart event](docs/screenshots/heart-event-variant.png)
+![Haley reacts after her heart event](docs/screenshots/heart-event-variant.png)
 
-*Penny's heart-event reaction after talking to her in Town.*
+*Haley's heart-event reaction on the Beach: Wow. I actually try to be real with you and you say that?*
 
 ![Sam's festival replies at the Egg Festival](docs/screenshots/festival-variant.png)
 
@@ -105,12 +105,12 @@ Needs the .NET 6 and 8 SDKs. Building the mod also needs a local Stardew Valley 
 scripts/gate.sh                  # tests, mod build and dist/rude-dialogue-choices.zip
 SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
 scripts/capture.sh               # rebuild docs/screenshots and run the SMAPI harness on Xvfb
-python3 scripts/icon.py          # rebuild media/icon-400.png from dumped emote sprites
+python3 scripts/icon.py          # rebuild media/icon-400.png from its pixel grid
 ```
 
 The reply rules, personality table, heart-event rule and daily state live in `Core/` and are compiled into both the mod and the xunit tests. Reply and reaction text lives in `RudeDialogueChoices/i18n/default.json`, with per-villager keys and a neutral `generic` fallback, and translations can be added as `RudeDialogueChoices/i18n/<locale>.json`.
 
-The capture script loads a fixed test save in a repo-local profile, runs the mod with a test-only capture helper in `tests/capture/`, and records the scenes on Xvfb. The helper checks the expected reply lines, friendship changes, heart-event state and festival lines before saving each shot. It is not part of the mod build or release package. It also dumps the game's emote sheet for `scripts/icon.py`.
+The capture script loads a fixed test save in a repo-local profile, runs the mod with a test-only capture helper in `tests/capture/`, and records the scenes on Xvfb. The helper checks the expected reply lines, friendship changes, heart-event state and festival lines before saving each shot. It is not part of the mod build or release package.
 
 See [AGENTS.md](AGENTS.md) for commands and [THIRD_PARTY.md](THIRD_PARTY.md) for credits.
 

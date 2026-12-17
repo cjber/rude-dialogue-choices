@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace RudeDialogueChoices
@@ -20,10 +21,24 @@ namespace RudeDialogueChoices
         /// <summary>Friendship points for a rude reply.</summary>
         public int RudeFriendship { get; set; } = -100;
 
+        /// <summary>Whether each villager's personality adjusts the friendship change for a reply.</summary>
+        public bool PersonalityDeltas { get; set; } = true;
+
         /// <summary>Whether the villager shows an emote bubble after a dismissive or rude reply.</summary>
         public bool ShowEmote { get; set; } = true;
 
         /// <summary>Internal NPC names that never get reply choices.</summary>
         public List<string> ExcludedNpcs { get; set; } = new();
+
+        /// <summary>Clamp values to their documented ranges and clean up the NPC list.</summary>
+        public void Normalize()
+        {
+            if (double.IsNaN(this.ChanceToAsk) || this.ChanceToAsk < 0)
+                this.ChanceToAsk = 0;
+            else if (this.ChanceToAsk > 1)
+                this.ChanceToAsk = 1;
+
+            this.ExcludedNpcs = ConfigList.NormalizeNames(this.ExcludedNpcs);
+        }
     }
 }

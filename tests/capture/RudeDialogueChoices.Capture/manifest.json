@@ -1,0 +1,10 @@
+{
+  "Name": "Rude Dialogue Choices Capture",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Test-only harness for Rude Dialogue Choices screenshots.",
+  "UniqueID": "cjber.RudeDialogueChoices.Capture",
+  "EntryDll": "RudeDialogueChoicesCapture.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

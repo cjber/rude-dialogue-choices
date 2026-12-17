@@ -9,3 +9,5 @@ TestResults/
 .run/
 .mods/
 .decomp/
+.cache/
+.sdv-data/

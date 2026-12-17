@@ -25,6 +25,7 @@ public class ReplyRulesTests
         Assert.Equal(0, config.PoliteFriendship);
         Assert.Equal(-40, config.DismissiveFriendship);
         Assert.Equal(-100, config.RudeFriendship);
+        Assert.True(config.PersonalityDeltas);
         Assert.True(config.ShowEmote);
         Assert.Empty(config.ExcludedNpcs);
     }
@@ -42,9 +43,10 @@ public class ReplyRulesTests
         Assert.True(tracker.ObserveTalked("Abigail"));
         Assert.False(tracker.ObserveTalked("Abigail"));
         Assert.True(tracker.HasPending);
-        Assert.Equal("Abigail", tracker.TakeNext());
+        Assert.True(tracker.TryTakeNext(_ => true, out string? name));
+        Assert.Equal("Abigail", name);
         Assert.False(tracker.HasPending);
-        Assert.Null(tracker.TakeNext());
+        Assert.False(tracker.TryTakeNext(_ => true, out _));
         Assert.False(tracker.ObserveTalked("Abigail"));
 
         Assert.True(tracker.ObserveTalked("Sam"));
@@ -136,18 +138,150 @@ public class ReplyRulesTests
     }
 
     [Fact]
-    public void TranslationsCoverEveryToneAndLine()
+    public void TranslationsCoverEveryVillagerAndVariant()
     {
         string path = Path.Combine(RepoRoot(), "RudeDialogueChoices", "i18n", "default.json");
         var keys = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))!;
         Assert.Contains("{{name}}", keys["question"]);
         foreach (ReplyTone tone in ReplyRules.Tones)
-            for (int i = 0; i < 3; i++)
+        {
+            for (int i = 0; i < ReplyRules.NormalLineCount; i++)
             {
-                Assert.False(string.IsNullOrWhiteSpace(keys[$"reply.{tone}.{i}"]));
-                Assert.False(string.IsNullOrWhiteSpace(keys[$"reaction.{tone}.{i}"]));
+                foreach (string voice in new[] { "generic" }.Concat(NpcProfiles.VillagerNames))
+                {
+                    Assert.False(string.IsNullOrWhiteSpace(keys[$"reply.{voice}.{tone}.{i}"]));
+                    Assert.False(string.IsNullOrWhiteSpace(keys[$"reaction.{voice}.{tone}.{i}"]));
+                }
             }
-        Assert.DoesNotContain(keys.Values, v => v.Contains('\u2014') || v.Contains('\u2013') || v.Contains('$') || v.Contains('#'));
+            foreach (string voice in new[] { "generic" }.Concat(NpcProfiles.VillagerNames))
+            {
+                Assert.False(string.IsNullOrWhiteSpace(keys[$"festival.reply.{voice}.{tone}"]));
+                Assert.False(string.IsNullOrWhiteSpace(keys[$"festival.reaction.{voice}.{tone}"]));
+                Assert.False(string.IsNullOrWhiteSpace(keys[$"heart.reply.{voice}.{tone}"]));
+                Assert.False(string.IsNullOrWhiteSpace(keys[$"heart.reaction.{voice}.{tone}"]));
+            }
+            foreach (string voice in new[] { "generic" }.Concat(NpcProfiles.CloseVillagerNames))
+                Assert.False(string.IsNullOrWhiteSpace(keys[$"reaction.{voice}.{tone}.close"]));
+        }
+        foreach (string key in new[]
+        {
+            "config.section.general", "config.enabled.name", "config.enabled.tooltip",
+            "config.chance.name", "config.chance.tooltip", "config.section.replies",
+            "config.polite.name", "config.polite.tooltip", "config.dismissive.name",
+            "config.dismissive.tooltip", "config.rude.name", "config.rude.tooltip",
+            "config.personality.name", "config.personality.tooltip",
+            "config.emote.name", "config.emote.tooltip", "config.excluded.name", "config.excluded.tooltip"
+        })
+            Assert.False(string.IsNullOrWhiteSpace(keys[key]));
+        foreach (var pair in keys)
+        {
+            Assert.DoesNotContain("\u2014", pair.Value);
+            Assert.DoesNotContain("\u2013", pair.Value);
+            if (pair.Key == "question")
+                continue;
+            Assert.DoesNotContain("$", pair.Value);
+            Assert.DoesNotContain("#", pair.Value);
+            Assert.DoesNotContain("{{", pair.Value);
+        }
+    }
+
+    [Fact]
+    public void VillagerLinesAreNotSharedBetweenVillagers()
+    {
+        string path = Path.Combine(RepoRoot(), "RudeDialogueChoices", "i18n", "default.json");
+        var keys = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))!;
+        var seen = new Dictionary<string, string>();
+        foreach (var pair in keys)
+        {
+            if (!pair.Key.StartsWith("reply.") && !pair.Key.StartsWith("reaction.") && !pair.Key.StartsWith("festival.") && !pair.Key.StartsWith("heart."))
+                continue;
+            if (pair.Key.Contains(".generic."))
+                continue;
+            if (seen.TryGetValue(pair.Value, out string? other))
+                Assert.Fail($"'{pair.Value}' is used by both {other} and {pair.Key}.");
+            seen[pair.Value] = pair.Key;
+        }
+    }
+
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    public void CanTrackTalkNeedsNoEvent(bool eventUp, bool expected)
+    {
+        Assert.Equal(expected, ReplyRules.CanTrackTalk(eventUp));
+        Assert.Equal(expected, ReplyRules.CanOffer(eventUp, dialogueUp: false, menuOpen: false, canMove: true));
+    }
+
+    [Fact]
+    public void CanOfferNeedsPlayerFree()
+    {
+        Assert.True(ReplyRules.CanOffer(false, false, false, true));
+        Assert.False(ReplyRules.CanOffer(false, true, false, true));
+        Assert.False(ReplyRules.CanOffer(false, false, true, true));
+        Assert.False(ReplyRules.CanOffer(false, false, false, false));
+        Assert.False(ReplyRules.CanOffer(true, false, false, true));
+    }
+
+    [Theory]
+    [InlineData("Abigail", ReplyTone.Rude, 1, true, ReplyContext.Normal, "reaction.Abigail.Rude.close")]
+    [InlineData("Lewis", ReplyTone.Rude, 1, true, ReplyContext.Normal, "reaction.Lewis.Rude.1")]
+    [InlineData("Sam", ReplyTone.Polite, 0, false, ReplyContext.Festival, "festival.reaction.Sam.Polite")]
+    [InlineData("Leah", ReplyTone.Dismissive, 0, true, ReplyContext.HeartEvent, "heart.reaction.Leah.Dismissive")]
+    [InlineData("Krobus", ReplyTone.Polite, 0, true, ReplyContext.Normal, "reaction.Krobus.Polite.close")]
+    [InlineData("ModdedNpc", ReplyTone.Rude, 1, false, ReplyContext.Normal, "reaction.generic.Rude.1")]
+    [InlineData("ModdedNpc", ReplyTone.Rude, 1, true, ReplyContext.Normal, "reaction.generic.Rude.close")]
+    public void ReactionKeyPicksVoiceCloseAndContext(string npc, ReplyTone tone, int line, bool close, ReplyContext context, string expected)
+    {
+        Assert.Equal(expected, ReplyRules.ReactionKey(npc, tone, line, close, context));
+    }
+
+    [Theory]
+    [InlineData("Abigail", ReplyTone.Polite, 1, ReplyContext.Normal, "reply.Abigail.Polite.1")]
+    [InlineData("Lewis", ReplyTone.Dismissive, 0, ReplyContext.Festival, "festival.reply.Lewis.Dismissive")]
+    [InlineData("Sam", ReplyTone.Rude, 0, ReplyContext.HeartEvent, "heart.reply.Sam.Rude")]
+    [InlineData("ModdedNpc", ReplyTone.Polite, 1, ReplyContext.Normal, "reply.generic.Polite.1")]
+    [InlineData("ModdedNpc", ReplyTone.Rude, 0, ReplyContext.Festival, "festival.reply.generic.Rude")]
+    public void ReplyKeyPicksVoiceAndContext(string npc, ReplyTone tone, int line, ReplyContext context, string expected)
+    {
+        Assert.Equal(expected, ReplyRules.ReplyKey(npc, tone, line, context));
+    }
+
+    [Fact]
+    public void LineIndexRotatesNormalLinesOnly()
+    {
+        for (int day = 1; day < 100; day++)
+        {
+            int normal = ReplyRules.LineIndex("Haley", day, ReplyTone.Rude, ReplyContext.Normal);
+            Assert.InRange(normal, 0, ReplyRules.NormalLineCount - 1);
+            Assert.Equal(0, ReplyRules.LineIndex("Haley", day, ReplyTone.Rude, ReplyContext.Festival));
+            Assert.Equal(0, ReplyRules.LineIndex("Haley", day, ReplyTone.Rude, ReplyContext.HeartEvent));
+        }
+    }
+
+    [Fact]
+    public void PersonalityAdjustsFriendshipWhenEnabled()
+    {
+        var config = new ModConfig();
+        Assert.Equal(10, ReplyRules.FriendshipDelta(config, "Emily", ReplyTone.Polite));
+        Assert.Equal(-55, ReplyRules.FriendshipDelta(config, "Emily", ReplyTone.Dismissive));
+        Assert.Equal(-130, ReplyRules.FriendshipDelta(config, "Emily", ReplyTone.Rude));
+        Assert.Equal(15, ReplyRules.FriendshipDelta(config, "Penny", ReplyTone.Polite));
+        Assert.Equal(-70, ReplyRules.FriendshipDelta(config, "Penny", ReplyTone.Dismissive));
+        Assert.Equal(-160, ReplyRules.FriendshipDelta(config, "Penny", ReplyTone.Rude));
+        Assert.Equal(0, ReplyRules.FriendshipDelta(config, "ModdedNpc", ReplyTone.Polite));
+        Assert.Equal(-40, ReplyRules.FriendshipDelta(config, "ModdedNpc", ReplyTone.Dismissive));
+    }
+
+    [Fact]
+    public void PersonalityAdjustmentsCanBeTurnedOff()
+    {
+        var config = new ModConfig { PersonalityDeltas = false };
+        foreach (ReplyTone tone in ReplyRules.Tones)
+        {
+            int baseDelta = ReplyRules.FriendshipDelta(config, tone);
+            Assert.Equal(baseDelta, ReplyRules.FriendshipDelta(config, "Penny", tone));
+            Assert.Equal(baseDelta, ReplyRules.FriendshipDelta(config, "Pam", tone));
+        }
     }
 
     private static string RepoRoot()

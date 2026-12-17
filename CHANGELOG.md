@@ -4,9 +4,28 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Hand-written reply choices and reactions for all 34 vanilla villagers, with two lines per tone that rotate by day.
+- Per-villager close relationship reactions for dating partners, spouses and roommates.
+- Six personality traits that adjust friendship changes for replies, with a Personality shifts setting.
+- Festival reply and reaction lines for every villager, and heart-event lines for the rest of the day after a villager's heart event.
+- Neutral fallback lines for villagers added by content mods.
+- In-game settings through Generic Mod Config Menu when it is installed.
+- Excluded NPC names can be edited as a comma-separated list in Generic Mod Config Menu, and duplicates and extra spaces are removed.
+
 ### Changed
 
 - The mod now requires SMAPI 4.5.2 or later, matching Stardew Valley 1.6.15.
+- Festival days now allow reply prompts during free roaming with festival lines instead of skipping the whole day.
+
+### Fixed
+
+- Reloading a save in the middle of a day no longer asks again for villagers you already answered.
+- Reply choices are skipped while an event or cutscene is playing.
+- A reaction waits for menus and events to close, and is dropped if the day ends or the villager leaves the area.
+- Waiting prompts are cancelled when you change location, and villagers who are not nearby do not block others.
+- `ChanceToAsk` values outside 0 to 1 are clamped, and a null `ExcludedNpcs` list in the config file is handled.
 
 ## [1.0.0] - 2026-12-16
 

@@ -412,7 +412,7 @@ public sealed class CaptureMod : Mod
         Game1.warpCharacter(lewis, "Town", new Point(47, 57));
         lewis.Halt();
         lewis.faceDirection(3);
-        Game1.warpFarmer("Beach", 34, 12, 1);
+        Game1.warpFarmer("Town", 46, 57, 1);
         Game1.player.FacingDirection = 1;
 
         this.Monitor.Log(
@@ -440,7 +440,7 @@ public sealed class CaptureMod : Mod
         Game1.warpCharacter(lewis, "Town", new Point(47, 57));
         lewis.Halt();
         lewis.faceDirection(3);
-        Game1.warpFarmer("Beach", 34, 12, 1);
+        Game1.warpFarmer("Town", 46, 57, 1);
         Game1.player.FacingDirection = 1;
         this.raiseCamera = true;
     }

@@ -412,7 +412,7 @@ public sealed class CaptureMod : Mod
         Game1.warpCharacter(lewis, "Town", new Point(47, 57));
         lewis.Halt();
         lewis.faceDirection(3);
-        Game1.warpFarmer("Town", 46, 57, 1);
+        Game1.warpFarmer("Beach", 34, 12, 1);
         Game1.player.FacingDirection = 1;
 
         this.Monitor.Log(
@@ -440,7 +440,7 @@ public sealed class CaptureMod : Mod
         Game1.warpCharacter(lewis, "Town", new Point(47, 57));
         lewis.Halt();
         lewis.faceDirection(3);
-        Game1.warpFarmer("Town", 46, 57, 1);
+        Game1.warpFarmer("Beach", 34, 12, 1);
         Game1.player.FacingDirection = 1;
         this.raiseCamera = true;
     }
@@ -534,7 +534,7 @@ public sealed class CaptureMod : Mod
         Game1.warpCharacter(haley, "Beach", new Point(35, 12));
         haley.Halt();
         haley.faceDirection(3);
-        Game1.warpFarmer("Town", 46, 57, 1);
+        Game1.warpFarmer("Beach", 34, 12, 1);
         Game1.player.FacingDirection = 1;
         this.Monitor.Log(
             $"prepared heart-event scene at Beach {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}; haley={haley.currentLocation?.NameOrUniqueName} {haley.TilePoint.X},{haley.TilePoint.Y}",

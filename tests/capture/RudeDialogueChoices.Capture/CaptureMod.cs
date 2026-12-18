@@ -264,9 +264,9 @@ public sealed class CaptureMod : Mod
             case 233:
                 this.LogQuestion("Lewis", new[]
                 {
-                    "Good morning, Mayor Lewis. Busy day?",
-                    "I can't stop to talk.",
-                    "Your shorts are ridiculous.",
+                    "The town looks well kept under your care.",
+                    "Mm, I'm busy today.",
+                    "About time you did some real work, Mayor.",
                     "I was out of line, Mayor. I apologise."
                 });
                 this.friendshipBeforeAnswer = this.FriendshipPoints("Lewis");

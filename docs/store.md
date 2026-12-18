@@ -1,80 +1,71 @@
-# Rude Dialogue Choices
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/rude-dialogue-choices) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Rude Dialogue Choices adds a reply prompt after your first chat of the day with each villager in Stardew Valley. Answer politely, dismissively or rudely, and the villager answers in their own voice while friendship changes by the amount for that reply and their personality.
+Rude Dialogue Choices adds a reply prompt after your first chat of the day with each villager in Stardew Valley. Answer politely, dismissively or rudely, and the villager answers in their own voice while friendship changes by the amount for that reply and their personality. Snub someone and they stay upset for a few days, until you apologise.
 
-For Stardew Valley 1.6.15 on SMAPI 4.5.2 or later.
+![Lewis is still upset, so an Apologise choice joins the three replies](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/apology-choices.png)
 
-![Lewis's reply choices](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/reply-choices.png)
+## Reply choices
 
-*The three reply choices after talking to Lewis.*
+Talk to a villager as usual. When their dialogue closes, a question asks how you answer. Polite costs nothing, dismissive costs 40 friendship points and rude costs 100, and every villager has two hand-written lines for each tone that rotate by day.
 
-## How it works
+![The three reply choices after talking to Lewis](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/reply-choices.png)
 
-Talk to a villager as usual. When their dialogue closes, choose a reply:
+The three reply choices after talking to Lewis in Town.
 
-| Reply | Default friendship | Villager reaction |
-| --- | --- | --- |
-| Polite | 0 | Happy line and portrait |
-| Dismissive | -40 | Sad line and portrait, with a sad emote |
-| Rude | -100 | Angry line and portrait, with an angry emote |
+## Villagers answer in their own voice
 
-One heart is 250 points. Every vanilla villager has two hand-written replies and two reactions for each tone, rotating by day. Spouses, dating and engaged partners, and roommates get their own close relationship reactions. Custom NPCs from other mods use neutral lines unless you exclude them.
-
-Each villager also has a personality that adjusts friendship with the Personality shifts setting, on by default. Warm villagers like Emily and Marnie react well to kindness and take rudeness to heart. Sensitive villagers like Penny and Leah feel both warmth and rudeness more strongly. Proud villagers like Haley and Lewis care about respect. Playful villagers like Sam and Abigail let dismissiveness roll off. Blunt villagers like Pam and Shane shrug off a brush-off. Stoic villagers like Sebastian and Linus are hardest to rattle.
+Each reply gets a reaction with the villager's portrait and an emote. Custom NPCs from other mods use neutral lines.
 
 ![Lewis reacts to a rude reply](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/rude-reaction.png)
 
-*Lewis answers a rude reply in his own voice, with his portrait and an angry emote.*
+Lewis answers a rude reply in his own voice, with his portrait and an angry emote.
+
+Spouses, dating and engaged partners, and roommates have their own reactions.
 
 ![Abigail reacts to a rude reply as a dating partner](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/close-reaction.png)
 
-*Abigail, the farmer's dating partner, uses her close relationship line: That actually hurts, Ada. I'm going to my room.*
+Abigail, the farmer's dating partner, uses her close relationship line.
 
-On festival days, your first chat with a villager during the festival uses festival reply choices and reactions written for that villager. When a villager's heart event finishes, your next reply to them that day uses their heart-event lines.
+## Grudges and apologies
+
+A dismissive reply leaves a villager upset for two days, and a rude one for four. While they are upset, the prompt adds an Apologise choice that ends the grudge, earns back half of the friendship it cost and gets a forgiving line from the villager.
+
+![Lewis accepts the apology](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/apology-accepted.png)
+
+Lewis accepts the apology. A rude reply cost him 140 points, so the apology returned 70.
+
+## Personalities
+
+Each vanilla villager is warm, sensitive, proud, playful, blunt or stoic, which adds to or softens the friendship change. Penny loses 160 points to a rude reply with the defaults, Sebastian only 70. Turn Personality shifts off to use only your own three values.
+
+## Festivals and heart events
+
+Festival days and finished heart events swap in reply choices and reactions written for the villager.
 
 ![Haley reacts after her heart event](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/heart-event-variant.png)
 
-*Haley's heart-event reaction on the Beach: Wow. I actually try to be real with you and you say that?*
+Haley's heart-event reaction on the Beach.
 
 ![Sam's festival replies at the Egg Festival](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/festival-variant.png)
 
-*Sam's festival reply choices during the Egg Festival.*
+Sam's festival reply choices during the Egg Festival.
 
-## Install
+## Settings
 
-1. Install [SMAPI](https://smapi.io/) 4.5.2 or later.
-2. Unzip the download into your `Mods` folder, so you have `Mods/RudeDialogueChoices/manifest.json`.
-3. Start the game through SMAPI.
-
-## Configuration
-
-If [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) is installed, every setting appears in its menu and takes effect when you save.
+Every value is in Generic Mod Config Menu when it is installed, or in `config.json` without it.
 
 ![The Rude Dialogue Choices settings in Generic Mod Config Menu](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/gmcm-settings.png)
 
-*The Rude Dialogue Choices page in Generic Mod Config Menu, showing General and Replies with Personality shifts on.*
-
-Without it, edit `Mods/RudeDialogueChoices/config.json` after the first launch, then restart the game:
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| `Enabled` | `true` | Turns reply choices on or off. |
-| `ChanceToAsk` | `1.0` | Chance from 0 to 1 that a villager waits for your reply after the first chat of the day. |
-| `PoliteFriendship` | `0` | Base friendship points for a polite reply. |
-| `DismissiveFriendship` | `-40` | Base friendship points for a dismissive reply. |
-| `RudeFriendship` | `-100` | Base friendship points for a rude reply. |
-| `PersonalityDeltas` | `true` | Adds each villager's personality adjustment to the three reply values above. |
-| `ShowEmote` | `true` | Shows a sad or angry emote after a dismissive or rude reply. |
-| `ExcludedNpcs` | `[]` | Internal NPC names that never get reply choices, for example `["Krobus"]`. Names are trimmed and duplicates are ignored. |
-
-`ChanceToAsk` is clamped to 0 and 1 when the config loads.
+The mod's page in Generic Mod Config Menu.
 
 ## Compatibility
 
-Works in single-player, split-screen and multiplayer. Install the mod on each computer that joins the save so every player gets reply choices; each player answers for their own chat and friendship change, and progress is tracked per player.
+Needs Stardew Valley 1.6.15 and SMAPI 4.5.2 or later. Works in single-player, split-screen and multiplayer: install it on each computer that joins the save, and each player answers for their own chats. The mod adds no items, and removing it leaves saves loadable.
 
-Villagers added by content mods get reply choices when they can socialize and use the neutral lines. You can exclude any of them by internal name. Prompts are skipped while a scripted event or cutscene is playing.
+## Support
 
-The mod adds no items. It stores a short daily record of answered villagers and heart events in each player's save data, so reloading mid-day does not ask again or lose the heart-event variant. Removing the mod leaves saves loadable.
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/rude-dialogue-choices/issues).
 
-Source and issues: https://github.com/cjber/rude-dialogue-choices
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

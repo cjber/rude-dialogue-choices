@@ -420,7 +420,7 @@ public sealed class CaptureMod : Mod
             LogLevel.Info);
     }
 
-    // The next morning: Lewis can be talked to again, and the grudge from the rude reply is still held.
+    // The next evening: Lewis can be talked to again, and the grudge from the rude reply is still held.
     private void StartNextDay()
     {
         CloseOverlays();

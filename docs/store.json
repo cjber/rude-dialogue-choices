@@ -1,9 +1,19 @@
 {
   "name": "Rude Dialogue Choices",
-  "summary": "Answer villagers politely, dismissively or rudely after your first chat of the day. Every villager replies in their own voice, with personality-based friendship changes and festival and heart-event lines.",
-  "categories": ["Gameplay", "Miscellaneous"],
-  "game_versions": ["1.6.15"],
+  "summary": "Answer villagers politely, dismissively or rudely after your first chat of the day. Snub someone and they stay upset until you apologise. Every villager replies in their own voice.",
+  "categories": [
+    "Gameplay",
+    "Miscellaneous"
+  ],
+  "game_versions": [
+    "1.6.15"
+  ],
   "gallery": [
+    {
+      "file": "docs/screenshots/apology-choices.png",
+      "title": "Apologise choice",
+      "description": "Lewis is still upset after a rude reply, so a fourth choice, Apologise, joins the three replies."
+    },
     {
       "file": "docs/screenshots/reply-choices.png",
       "title": "Reply choices",
@@ -18,6 +28,11 @@
       "file": "docs/screenshots/close-reaction.png",
       "title": "Close relationship reactions",
       "description": "Abigail, the farmer's dating partner, answers a rude reply with her own close relationship line."
+    },
+    {
+      "file": "docs/screenshots/apology-accepted.png",
+      "title": "An accepted apology",
+      "description": "Lewis forgives the farmer in his own words and friendship returns."
     },
     {
       "file": "docs/screenshots/heart-event-variant.png",

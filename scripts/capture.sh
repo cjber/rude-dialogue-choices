@@ -27,7 +27,7 @@ if [ -x "$HOME/.dotnet/dotnet" ] && ! command -v dotnet >/dev/null 2>&1; then
 fi
 export DOTNET_CLI_HOME="${DOTNET_CLI_HOME:-$HOME}"
 DOTNET="$(command -v dotnet)"
-SHOT_NAMES="reply-choices rude-reaction close-reaction heart-event-variant gmcm-settings festival-variant"
+SHOT_NAMES="reply-choices rude-reaction close-reaction heart-event-variant apology-choices apology-accepted gmcm-settings festival-variant"
 
 if [ ! -x "$GAME_PATH/StardewModdingAPI" ]; then
   echo "Stardew Valley with SMAPI not found at '$GAME_PATH' (set GAME_PATH)." >&2

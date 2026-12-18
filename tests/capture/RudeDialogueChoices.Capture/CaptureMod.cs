@@ -428,7 +428,7 @@ public sealed class CaptureMod : Mod
         Game1.currentSeason = "spring";
         Game1.dayOfMonth = 5;
         Game1.stats.DaysPlayed = 5;
-        Game1.timeOfDay = 1730;
+        Game1.timeOfDay = 1830;
         Game1.setGraphicsForSeason();
         Game1.isRaining = false;
         IModInfo info = this.Helper.ModRegistry.Get(ModId) ?? throw new InvalidOperationException("mod not loaded");
@@ -437,10 +437,10 @@ public sealed class CaptureMod : Mod
         foreach (Friendship friendship in Game1.player.friendshipData.Values)
             friendship.TalkedToToday = false;
         NPC lewis = this.RequireNpc("Lewis");
-        Game1.warpCharacter(lewis, "Beach", new Point(35, 12));
+        Game1.warpCharacter(lewis, "Town", new Point(47, 57));
         lewis.Halt();
         lewis.faceDirection(3);
-        Game1.warpFarmer("Beach", 34, 12, 1);
+        Game1.warpFarmer("Town", 46, 57, 1);
         Game1.player.FacingDirection = 1;
         this.raiseCamera = true;
     }
@@ -534,7 +534,7 @@ public sealed class CaptureMod : Mod
         Game1.warpCharacter(haley, "Beach", new Point(35, 12));
         haley.Halt();
         haley.faceDirection(3);
-        Game1.warpFarmer("Beach", 34, 12, 1);
+        Game1.warpFarmer("Town", 46, 57, 1);
         Game1.player.FacingDirection = 1;
         this.Monitor.Log(
             $"prepared heart-event scene at Beach {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}; haley={haley.currentLocation?.NameOrUniqueName} {haley.TilePoint.X},{haley.TilePoint.Y}",

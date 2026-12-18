@@ -3,15 +3,15 @@
   "standard": "mod-look/1",
   "input_digest": "ef43108c0bae67eca3f8b0ccadc9f9e732b3da4f337ae61b3eeab4fe7a62f771",
   "digest_scheme": 3,
-  "source_commit": "3016d2258a2511cabe2420de0019f3fab6e2008a",
+  "source_commit": "6ed977f3e2253653532529079e945080ef5e3955",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T21:20:58Z"
+    "finished_at": "2026-12-18T23:19:39Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T21:21:10Z",
+    "reviewed_at": "2026-12-18T23:19:55Z",
     "coverage": {
       "verdict": "pass",
       "note": "Covers the reply menu, rude and close reactions, grudge prompt and apology, heart-event and festival variants and the settings."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/apology-accepted.png",
       "kind": "capture",
-      "sha256": "81d4f91cca3566521d8ead1e4b2f920562df5219b58e54c284d9f135d4201805",
+      "sha256": "b56d6ae4b5992dd238eb74c79dea916dd1b84c4adbf6c79076b187230c74e859",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/apology-choices.png",
       "kind": "capture",
-      "sha256": "40f062b27b25b2e1ede24246442c4ae91db7e5d02fe51adf7104ef5353863ff0",
+      "sha256": "5624e29555906bf203edc494b2a726db27b15745038b1b7e7577de1c94cf24fe",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "b34bdde803c00974c10a321eefa9193839f5ae5d758188baf1ebecfed54e1cba",
+      "sha256": "0c7a3edeed25035ef688a2d1015624efa4da46169e64a583fd7f0b42f34537ba",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "72723b9ae44633bdc42881c4afda7a7a13d2eab4030737fb73aa9d84bad66108",
+      "sha256": "96f717e157c01316013362567fd9f691bf37994b6f189da793fa048521d43d43",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "eb7ee74ac0e142ed59fccbcb0d99412a1d3a061ca3cf931b0e4d1bfcb02adb0e",
+      "sha256": "215b4bd31f0bc9049f61c9731c5b7d4b006ac9c696fa57784811c64d5ef7a861",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "52bbe895f082a0027518bf666363e799304b47f5fb76935a23ea933f820587a3",
+      "sha256": "2234f97fd1157ca8d42d0db1d4a1fffe8e1bf92a07615123ff9ded23d859b5cd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "38464a8fee044b8608fb3bdd6f50066100aee7e987310db818ceab5fcbc44c57",
+      "sha256": "effd52650337b9ac91909f1b0e4ddd18f029bcfe56afe187950e3e809df9f3f0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "e5164062984345bff8d5f64430ae6cfe9031fafade94ec78b406649443eef989",
+      "sha256": "11a291ff91057ca61a05d844de70f0c2e7e73359fa0cbc5367661b8369695b31",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

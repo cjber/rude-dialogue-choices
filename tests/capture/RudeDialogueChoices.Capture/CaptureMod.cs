@@ -434,7 +434,8 @@ public sealed class CaptureMod : Mod
         IModInfo info = this.Helper.ModRegistry.Get(ModId) ?? throw new InvalidOperationException("mod not loaded");
         object mod = Member(info, "Mod");
         mod.GetType().GetMethod("RestoreDayState", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(mod, null);
-        this.ResetFriendship("Lewis", FriendshipStatus.Friendly, Game1.player.friendshipData["Lewis"].Points);
+        foreach (Friendship friendship in Game1.player.friendshipData.Values)
+            friendship.TalkedToToday = false;
         NPC lewis = this.RequireNpc("Lewis");
         Game1.warpCharacter(lewis, "Town", new Point(47, 57));
         lewis.Halt();

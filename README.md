@@ -27,7 +27,7 @@ One heart is 250 points. Every vanilla villager has two hand-written replies and
 
 ![Abigail reacts to a rude reply as a dating partner](docs/screenshots/close-reaction.png)
 
-*Abigail, the farmer's dating partner, uses her close relationship line: That actually hurts, Berry. I'm going to my room.*
+*Abigail, the farmer's dating partner, uses her close relationship line: That actually hurts, Ada. I'm going to my room.*
 
 ### Personalities
 
@@ -110,7 +110,7 @@ python3 scripts/icon.py          # rebuild media/icon-400.png from its pixel gri
 
 The reply rules, personality table, heart-event rule and daily state live in `Core/` and are compiled into both the mod and the xunit tests. Reply and reaction text lives in `RudeDialogueChoices/i18n/default.json`, with per-villager keys and a neutral `generic` fallback, and translations can be added as `RudeDialogueChoices/i18n/<locale>.json`.
 
-The capture script loads a fixed test save in a repo-local profile, runs the mod with a test-only capture helper in `tests/capture/`, and records the scenes on Xvfb. The helper checks the expected reply lines, friendship changes, heart-event state and festival lines before saving each shot. It is not part of the mod build or release package.
+The capture script creates a fresh farm at runtime in a repo-local profile, runs the mod with a test-only capture helper in `tests/capture/`, and records the scenes on Xvfb. The helper checks the expected reply lines, friendship changes, heart-event state and festival lines before saving each shot. It is not part of the mod build or release package.
 
 See [AGENTS.md](AGENTS.md) for commands and [THIRD_PARTY.md](THIRD_PARTY.md) for credits.
 

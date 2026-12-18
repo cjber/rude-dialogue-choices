@@ -13,18 +13,17 @@ using StardewValley.Menus;
 
 namespace RudeDialogueChoices.Capture;
 
-/// <summary>Test-only SMAPI mod that loads a fixed save, checks the reply features in game and saves screenshots on Xvfb.</summary>
+/// <summary>Test-only SMAPI mod that creates a fresh farm at runtime, checks the reply features in game and saves screenshots on Xvfb.</summary>
 public sealed class CaptureMod : Mod
 {
     private const string ModId = "cjber.RudeDialogueChoices";
     private const string DayStateKey = "cjber.RudeDialogueChoices.dayState";
     private const string HeartEventStateKey = "cjber.RudeDialogueChoices.heartEventState";
 
-    private readonly string? saveSlot = Environment.GetEnvironmentVariable("RDC_CAPTURE_SAVE");
     private readonly string? outputDir = Environment.GetEnvironmentVariable("RDC_CAPTURE_OUT");
 
     private DateTime titleSeenAt;
-    private bool loadRequested;
+    private bool createRequested;
     private bool saveLoaded;
     private int step;
     private DateTime stepAt;
@@ -40,7 +39,7 @@ public sealed class CaptureMod : Mod
             this.step = 0;
             this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(5);
             this.Monitor.Log(
-                $"save loaded; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} date={Game1.currentSeason} {Game1.dayOfMonth} time={Game1.timeOfDay} daysPlayed={Game1.stats.DaysPlayed}",
+                $"world ready; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} date={Game1.currentSeason} {Game1.dayOfMonth} time={Game1.timeOfDay} daysPlayed={Game1.stats.DaysPlayed}",
                 LogLevel.Info);
         };
         helper.Events.GameLoop.UpdateTicked += (_, _) => this.OnUpdateTicked();
@@ -52,16 +51,22 @@ public sealed class CaptureMod : Mod
         Game1.options.hardwareCursor = true;
         this.HoldCamera();
 
-        if (!this.loadRequested && this.saveSlot is not null && Game1.activeClickableMenu is TitleMenu)
+        if (!this.createRequested && Game1.activeClickableMenu is TitleMenu title)
         {
             if (this.titleSeenAt == default)
                 this.titleSeenAt = DateTime.UtcNow;
             if (DateTime.UtcNow - this.titleSeenAt < TimeSpan.FromSeconds(2))
                 return;
-            this.loadRequested = true;
-            this.Monitor.Log($"loading save {this.saveSlot}", LogLevel.Info);
-            Game1.exitActiveMenu();
-            SaveGame.Load(this.saveSlot);
+            this.createRequested = true;
+            this.Monitor.Log("creating a new farm", LogLevel.Info);
+            Game1.player.Name = Game1.player.displayName = "Ada";
+            Game1.player.farmName.Value = "Juniper";
+            Game1.player.favoriteThing.Value = "Tea";
+            Game1.player.isCustomized.Value = true;
+            Game1.whichFarm = 0;
+            Game1.startingGameSeed = 424242UL;
+            title.createdNewCharacter(skipIntro: true);
+            Game1.saveOnNewDay = false;
             return;
         }
 
@@ -321,10 +326,16 @@ public sealed class CaptureMod : Mod
     private void PrepareWorld()
     {
         this.raiseCamera = true;
+        // The new-player controls panels are shown once per save and gated by these mail flags.
+        Game1.player.mailReceived.Add("button_tut_1");
+        Game1.player.mailReceived.Add("button_tut_2");
+        foreach (IClickableMenu panel in Game1.onScreenMenus.Where(m => m is ButtonTutorialMenu).ToList())
+            Game1.onScreenMenus.Remove(panel);
         Game1.timeOfDay = 1000;
         Game1.currentSeason = "spring";
         Game1.dayOfMonth = 4;
         Game1.year = 1;
+        Game1.stats.DaysPlayed = 4;
         Game1.setGraphicsForSeason();
         Game1.isRaining = false;
         Game1.isSnowing = false;

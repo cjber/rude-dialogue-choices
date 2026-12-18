@@ -28,7 +28,7 @@ Each villager also has a personality that adjusts friendship with the Personalit
 
 ![Abigail reacts to a rude reply as a dating partner](https://raw.githubusercontent.com/cjber/rude-dialogue-choices/main/docs/screenshots/close-reaction.png)
 
-*Abigail, the farmer's dating partner, uses her close relationship line: That actually hurts, Berry. I'm going to my room.*
+*Abigail, the farmer's dating partner, uses her close relationship line: That actually hurts, Ada. I'm going to my room.*
 
 On festival days, your first chat with a villager during the festival uses festival reply choices and reactions written for that villager. When a villager's heart event finishes, your next reply to them that day uses their heart-event lines.
 

@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "43070e580fcd370eee86c0c19279c5adc1403bf5d1a6464230cb876ef062d805",
-  "source_commit": "ec0cefeed3ceaa282baf90c7b6f25c8de7757362",
+  "input_digest": "558815ae7cd98ccfd28e3aff401343f251738a9c732edd383bcd0d075b6f1325",
+  "source_commit": "d808b49c1667b0bd40da0d99a0d08e29842c7c8e",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-17T20:57:42Z"
+    "finished_at": "2026-12-18T01:02:02Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T20:58:00Z",
+    "reviewed_at": "2026-12-18T01:03:06Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every README feature has an image: the three choices, reactions, close relationships, heart events, festivals and settings."
+      "note": "Covers the reply menu, rude and close reactions, a heart-event variant, a festival variant and the settings; every player-facing feature is shown."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "78ed4e8b9c3adabe2d88aece09bb37694a00c605136ba1053f38c24f02004d8e",
+      "sha256": "6c84e2535c4e2f36a40e306ea1140f851a2813d326a821825c1f2bc209adc95e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Abigail's dating-partner line outside the Saloon with her angry portrait and emote."
+      "note": "Abigail hurt by a rude reply, addressing the made-up farmer Ada; saloon behind."
     },
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "c73182f8b5c74c4a46d2c2d208c76d10acb50aa8a3d8d60046d05d85a66c2a98",
+      "sha256": "7821098c17899c6a0f7bc2fab5cbb295ba3130e814b8c1c986bfa0582647cf93",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sam's festival replies at the Egg Festival with the festival set in view."
+      "note": "Egg Festival choices with Sam, Abigail and Sebastian in a colourful square."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "fbdd541b40df9ebab4e6f7cf7db8f4c34c4ae356e195ff9ea5f0d9e08af7a4e5",
+      "sha256": "6b9a2e65b5ec92e575175c23451ac53b446c2aadd5327602365d173a19f8af6a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Whole rows of the settings page, nothing cut, scroll bar visible."
+      "note": "The mod's real settings page, all values legible."
     },
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "d645ddb26a0437c171c3e1751c7ef8c89f13d89ea32c27c6aac3a930fd6eeb59",
+      "sha256": "ed125ab3584c72009f06518d3de2fa51e7920f12039dbb57fe84b2feb40201e0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Haley on the Beach after her heart event with her own line and angry portrait."
+      "note": "Haley on the sunny beach reacting angrily, portrait large."
     },
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "67c7902a3d5ace09a261c3bcf0a8559bd66cd411baaae19b28274ea88daaaf65",
+      "sha256": "a9601c9972784d85cf2a628cd7867ce3531c05891adb9449d77562c6e73385b4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Farmer and Lewis outside Pierre's with the three reply choices readable; the rude option carries the joke. No cursor."
+      "note": "Lewis outside Pierre's with three replies, polite to rude, in a bright town square; the lead."
     },
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "7545f837cb080f4440a10e49b9fd209b7652f0c370ec6f2033f566affaa6620e",
+      "sha256": "348cb5705389c193d67c15297cda9c7a759cad36a81d1b5dbcf3ffa95b8a800b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +111,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lewis answers with portrait and angry emote; text whole, villagers clear of the box."
+      "note": "Lewis portrait and annoyed reply after the rude choice; scene bright and readable."
     },
     {
       "path": "media/icon-400.png",
@@ -120,7 +120,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "One speech bubble with a red angry scribble on a plain brown ground; hard pixels, no text, reads at 64 px."
+      "note": "Icon unchanged; one clear subject readable at 64 px."
     }
   ]
 }

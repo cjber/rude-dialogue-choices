@@ -27,7 +27,6 @@ if [ -x "$HOME/.dotnet/dotnet" ] && ! command -v dotnet >/dev/null 2>&1; then
 fi
 export DOTNET_CLI_HOME="${DOTNET_CLI_HOME:-$HOME}"
 DOTNET="$(command -v dotnet)"
-SAVE_SLOT="CaptureFarm_424242"
 SHOT_NAMES="reply-choices rude-reaction close-reaction heart-event-variant gmcm-settings festival-variant"
 
 if [ ! -x "$GAME_PATH/StardewModdingAPI" ]; then
@@ -72,20 +71,18 @@ fi
 
 rm -rf "$MODS" "$DATA" "$SHOTS"
 mkdir -p "$MODS/RudeDialogueChoices" "$MODS/RudeDialogueChoicesCapture" "$MODS/GenericModConfigMenu" \
-  "$DATA/StardewValley/Saves" "$SHOTS"
+  "$DATA/StardewValley" "$SHOTS"
 out=RudeDialogueChoices/bin/Release/net6.0
 cp "$out/RudeDialogueChoices.dll" RudeDialogueChoices/manifest.json "$MODS/RudeDialogueChoices/"
 cp -a RudeDialogueChoices/i18n "$MODS/RudeDialogueChoices/"
 cp tests/capture/RudeDialogueChoices.Capture/bin/Release/net6.0/RudeDialogueChoicesCapture.dll \
   tests/capture/RudeDialogueChoices.Capture/manifest.json "$MODS/RudeDialogueChoicesCapture/"
 cp -a "$GMCM/." "$MODS/GenericModConfigMenu/"
-cp -a "tests/fixtures/save/$SAVE_SLOT" "$DATA/StardewValley/Saves/"
 
 rm -f "$LOG" "$FIFO"
 mkfifo "$FIFO"
 
 export XDG_CONFIG_HOME="$DATA"
-export RDC_CAPTURE_SAVE="$SAVE_SLOT"
 export RDC_CAPTURE_OUT="$SHOTS"
 
 pid=""

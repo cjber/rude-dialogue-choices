@@ -410,10 +410,10 @@ namespace RudeDialogueChoices
                 : ReplyRules.FriendshipDelta(this.config, npc.Name, tone);
             if (delta != 0)
                 who.changeFriendship(delta, npc);
-            if (this.config.Grudges)
-                this.grudges.Value.Record(npc.Name, day, tone, delta);
-            this.PersistState();
             int after = who.getFriendshipLevelForNPC(npc.Name);
+            if (this.config.Grudges)
+                this.grudges.Value.Record(npc.Name, day, tone, after - before);
+            this.PersistState();
             this.Monitor.Log(
                 $"{npc.Name}: {tone} reply ({NpcProfiles.PersonalityOf(npc.Name)}, {context}), friendship {before} -> {after} ({delta:+0;-0;0}).",
                 LogLevel.Trace

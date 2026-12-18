@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - Grudges and apologies: after a dismissive or rude reply a villager stays upset for two or four days, and your next prompts add an Apologise choice that earns back half of the friendship the reply cost. Villagers have their own apology and forgiveness lines, with Grudges and Apology refund settings.

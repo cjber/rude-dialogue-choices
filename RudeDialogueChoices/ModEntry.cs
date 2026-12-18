@@ -13,12 +13,16 @@ namespace RudeDialogueChoices
     {
         private const string DayStateKey = "cjber.RudeDialogueChoices.dayState";
         private const string HeartEventStateKey = "cjber.RudeDialogueChoices.heartEventState";
+        private const string GrudgeStateKey = "cjber.RudeDialogueChoices.grudgeState";
         private const string GmcmUniqueId = "spacechase0.GenericModConfigMenu";
 
         private ModConfig config = new();
 
         /// <summary>Villagers already handled today, per local player.</summary>
         private readonly PerScreen<DailyReplyTracker> tracker = new(() => new DailyReplyTracker());
+
+        /// <summary>Villagers still upset after an earlier reply, per local player.</summary>
+        private readonly PerScreen<GrudgeBook> grudges = new(() => new GrudgeBook());
 
         /// <summary>Reaction dialogue waiting to show, per local player.</summary>
         private readonly PerScreen<ReactionQueue> reactions = new(() => new ReactionQueue());
@@ -137,6 +141,26 @@ namespace RudeDialogueChoices
             );
             api.AddBoolOption(
                 this.ModManifest,
+                getValue: () => this.config.Grudges,
+                setValue: value => this.config.Grudges = value,
+                name: () => translation.Get("config.grudges.name").ToString(),
+                tooltip: () => translation.Get("config.grudges.tooltip").ToString(),
+                fieldId: "grudges"
+            );
+            api.AddNumberOption(
+                this.ModManifest,
+                getValue: () => this.config.ApologyRefundPercent,
+                setValue: value => this.config.ApologyRefundPercent = value,
+                name: () => translation.Get("config.refund.name").ToString(),
+                tooltip: () => translation.Get("config.refund.tooltip").ToString(),
+                min: 0,
+                max: 100,
+                interval: 5,
+                formatValue: value => $"{value}%",
+                fieldId: "apologyRefundPercent"
+            );
+            api.AddBoolOption(
+                this.ModManifest,
                 getValue: () => this.config.PersonalityDeltas,
                 setValue: value => this.config.PersonalityDeltas = value,
                 name: () => translation.Get("config.personality.name").ToString(),
@@ -175,6 +199,7 @@ namespace RudeDialogueChoices
         private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
         {
             this.tracker.Value.Reset();
+            this.grudges.Value.Clear();
             this.reactions.Value.Clear();
             this.heartEvents.Value.ActiveEvent = null;
             this.heartEvents.Value.NpcNames = new();
@@ -194,6 +219,8 @@ namespace RudeDialogueChoices
             string? saved = Game1.player.modData.TryGetValue(DayStateKey, out string value) ? value : null;
             DayStateCodec.TryRestore(this.tracker.Value, day, saved);
             string? savedHeart = Game1.player.modData.TryGetValue(HeartEventStateKey, out string heartValue) ? heartValue : null;
+            this.grudges.Value.Restore(Game1.player.modData.TryGetValue(GrudgeStateKey, out string grudgeValue) ? grudgeValue : null);
+            this.grudges.Value.Expire(day);
             if (DayStateCodec.TryParse(savedHeart, out int heartDay, out List<string> heartNames) && heartDay == day)
                 this.tracker.Value.RestoreHeartEvents(heartNames);
         }
@@ -205,6 +232,7 @@ namespace RudeDialogueChoices
             int day = (int)Game1.stats.DaysPlayed;
             Game1.player.modData[DayStateKey] = DayStateCodec.Serialize(day, this.tracker.Value.HandledNames);
             Game1.player.modData[HeartEventStateKey] = DayStateCodec.Serialize(day, this.tracker.Value.HeartEventNames);
+            Game1.player.modData[GrudgeStateKey] = this.grudges.Value.Serialize();
         }
 
         private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -351,16 +379,19 @@ namespace RudeDialogueChoices
         private void Ask(NPC npc, ReplyContext context)
         {
             int day = (int)Game1.stats.DaysPlayed;
-            Response[] responses = ReplyRules.Tones
+            bool upset = this.config.Grudges && this.grudges.Value.IsUpset(npc.Name, day);
+            Response[] responses = ReplyRules.ChoicesFor(upset)
                 .Select(tone =>
                 {
-                    int line = ReplyRules.LineIndex(npc.Name, day, tone, context);
-                    return new Response(tone.ToString(), this.Helper.Translation.Get(ReplyRules.ReplyKey(npc.Name, tone, line, context)));
+                    string key = tone == ReplyTone.Apologise
+                        ? ReplyRules.ApologyReplyKey(npc.Name)
+                        : ReplyRules.ReplyKey(npc.Name, tone, ReplyRules.LineIndex(npc.Name, day, tone, context), context);
+                    return new Response(tone.ToString(), this.Helper.Translation.Get(key));
                 })
                 .ToArray();
 
             Game1.currentLocation.createQuestionDialogue(
-                this.Helper.Translation.Get("question", new { name = npc.displayName }),
+                this.Helper.Translation.Get(upset ? "question.grudge" : "question", new { name = npc.displayName }),
                 responses,
                 (who, answer) => this.OnAnswered(npc, who, answer, context),
                 npc
@@ -372,21 +403,28 @@ namespace RudeDialogueChoices
             if (!ReplyRules.TryParseTone(answer, out ReplyTone tone))
                 return;
 
+            int day = (int)Game1.stats.DaysPlayed;
             int before = who.getFriendshipLevelForNPC(npc.Name);
-            int delta = ReplyRules.FriendshipDelta(this.config, npc.Name, tone);
+            int delta = tone == ReplyTone.Apologise
+                ? this.grudges.Value.Apologise(npc.Name, day, this.config.ApologyRefundPercent)
+                : ReplyRules.FriendshipDelta(this.config, npc.Name, tone);
             if (delta != 0)
                 who.changeFriendship(delta, npc);
             int after = who.getFriendshipLevelForNPC(npc.Name);
+            if (this.config.Grudges)
+                this.grudges.Value.Record(npc.Name, day, tone, after - before);
+            this.PersistState();
             this.Monitor.Log(
                 $"{npc.Name}: {tone} reply ({NpcProfiles.PersonalityOf(npc.Name)}, {context}), friendship {before} -> {after} ({delta:+0;-0;0}).",
                 LogLevel.Trace
             );
 
-            int day = (int)Game1.stats.DaysPlayed;
-            int line = ReplyRules.LineIndex(npc.Name, day, tone, context);
             bool closeRelationship = who.friendshipData.TryGetValue(npc.Name, out Friendship friendship)
                 && (friendship.IsDating() || friendship.IsEngaged() || friendship.IsMarried() || friendship.IsRoommate());
-            string text = this.Helper.Translation.Get(ReplyRules.ReactionKey(npc.Name, tone, line, closeRelationship, context)) + ReplyRules.Portrait(tone);
+            string key = tone == ReplyTone.Apologise
+                ? ReplyRules.ApologyReactionKey(npc.Name, closeRelationship)
+                : ReplyRules.ReactionKey(npc.Name, tone, ReplyRules.LineIndex(npc.Name, day, tone, context), closeRelationship, context);
+            string text = this.Helper.Translation.Get(key) + ReplyRules.Portrait(tone);
 
             if (ReplyRules.Emote(tone, this.config.ShowEmote) is int emote)
                 npc.doEmote(emote);

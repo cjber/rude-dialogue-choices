@@ -30,6 +30,7 @@ public sealed class CaptureMod : Mod
     private DateTime waitDeadline;
     private int friendshipBeforeAnswer;
     private bool raiseCamera;
+    private bool showTitle;
 
     public override void Entry(IModHelper helper)
     {
@@ -43,6 +44,12 @@ public sealed class CaptureMod : Mod
                 LogLevel.Info);
         };
         helper.Events.GameLoop.UpdateTicked += (_, _) => this.OnUpdateTicked();
+        // The lead image carries the mod's name in the game's own scroll lettering, drawn over the live scene.
+        helper.Events.Display.RenderedActiveMenu += (_, e) =>
+        {
+            if (this.showTitle)
+                StardewValley.BellsAndWhistles.SpriteText.drawStringWithScrollCenteredAt(e.SpriteBatch, "Rude Dialogue Choices", Game1.uiViewport.Width / 2, 48);
+        };
     }
 
     private void OnUpdateTicked()
@@ -236,6 +243,57 @@ public sealed class CaptureMod : Mod
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
                 break;
             case 23:
+                this.StartNextDay();
+                this.step = 230;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
+                break;
+            case 230:
+                this.StartChat("Lewis");
+                this.step = 231;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.2);
+                break;
+            case 231:
+                this.CloseDialogue();
+                this.step = 232;
+                this.waitDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(6);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(200);
+                break;
+            case 232:
+                this.WaitForQuestion("Lewis", 233);
+                break;
+            case 233:
+                this.LogQuestion("Lewis", new[]
+                {
+                    "The town looks well kept under your care.",
+                    "Mm, I'm busy today.",
+                    "About time you did some real work, Mayor.",
+                    "I was out of line, Mayor. I apologise."
+                });
+                this.friendshipBeforeAnswer = this.FriendshipPoints("Lewis");
+                this.showTitle = true;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(400);
+                this.step = 234;
+                break;
+            case 234:
+                this.TakeScreenshot("apology-choices");
+                this.showTitle = false;
+                this.AnswerQuestion("Apologise");
+                this.step = 235;
+                this.waitDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(6);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(200);
+                break;
+            case 235:
+                this.WaitForReaction("Lewis", 236);
+                break;
+            case 236:
+                this.LogReaction("Lewis", "Very well. Apology accepted, young one.");
+                this.CheckFriendship("Lewis", 70);
+                this.TakeScreenshot("apology-accepted");
+                this.CloseDialogue();
+                this.step = 237;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromMilliseconds(500);
+                break;
+            case 237:
                 this.OpenConfigMenu();
                 this.step = 24;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
@@ -360,6 +418,31 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log(
             $"prepared world at Town {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}; lewis={lewis.currentLocation?.NameOrUniqueName} {lewis.TilePoint.X},{lewis.TilePoint.Y} time={Game1.timeOfDay} season={Game1.currentSeason} day={Game1.dayOfMonth}",
             LogLevel.Info);
+    }
+
+    // The next evening: Lewis can be talked to again, and the grudge from the rude reply is still held.
+    private void StartNextDay()
+    {
+        CloseOverlays();
+        ClearHud();
+        Game1.currentSeason = "spring";
+        Game1.dayOfMonth = 5;
+        Game1.stats.DaysPlayed = 5;
+        Game1.timeOfDay = 1830;
+        Game1.setGraphicsForSeason();
+        Game1.isRaining = false;
+        IModInfo info = this.Helper.ModRegistry.Get(ModId) ?? throw new InvalidOperationException("mod not loaded");
+        object mod = Member(info, "Mod");
+        mod.GetType().GetMethod("RestoreDayState", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(mod, null);
+        foreach (Friendship friendship in Game1.player.friendshipData.Values)
+            friendship.TalkedToToday = false;
+        NPC lewis = this.RequireNpc("Lewis");
+        Game1.warpCharacter(lewis, "Town", new Point(47, 57));
+        lewis.Halt();
+        lewis.faceDirection(3);
+        Game1.warpFarmer("Town", 46, 57, 1);
+        Game1.player.FacingDirection = 1;
+        this.raiseCamera = true;
     }
 
     private void PrepareAbigailScene()

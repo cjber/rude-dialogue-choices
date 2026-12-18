@@ -177,7 +177,7 @@ public class ReplyRulesTests
         {
             Assert.DoesNotContain("\u2014", pair.Value);
             Assert.DoesNotContain("\u2013", pair.Value);
-            if (pair.Key == "question")
+            if (pair.Key.StartsWith("question"))
                 continue;
             Assert.DoesNotContain("$", pair.Value);
             Assert.DoesNotContain("#", pair.Value);

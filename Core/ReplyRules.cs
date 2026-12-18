@@ -9,7 +9,9 @@ namespace RudeDialogueChoices
     {
         Polite,
         Dismissive,
-        Rude
+        Rude,
+        /// <summary>Only offered while the villager still holds a grudge.</summary>
+        Apologise
     }
 
     /// <summary>When the reply takes place, which selects a villager's variant lines.</summary>
@@ -26,13 +28,29 @@ namespace RudeDialogueChoices
         /// <summary>Response keys used in the question dialogue, in display order.</summary>
         public static readonly IReadOnlyList<ReplyTone> Tones = new[] { ReplyTone.Polite, ReplyTone.Dismissive, ReplyTone.Rude };
 
+        /// <summary>Reply choices in display order; the apology is added while the villager holds a grudge.</summary>
+        public static IReadOnlyList<ReplyTone> ChoicesFor(bool upset) =>
+            upset ? Tones.Append(ReplyTone.Apologise).ToArray() : Tones;
+
+        /// <summary>Translation key for the apology the farmer says.</summary>
+        public static string ApologyReplyKey(string? npcName) => $"reply.{NpcProfiles.VoiceName(npcName) ?? "generic"}.Apologise";
+
+        /// <summary>Translation key for the villager's answer to an apology.</summary>
+        public static string ApologyReactionKey(string? npcName, bool closeRelationship)
+        {
+            string voice = NpcProfiles.VoiceName(npcName) ?? "generic";
+            return closeRelationship && (voice == "generic" || NpcProfiles.CloseVillagerNames.Contains(voice))
+                ? $"reaction.{voice}.Apologise.close"
+                : $"reaction.{voice}.Apologise";
+        }
+
         /// <summary>Number of normal reply and reaction lines written per tone for each villager.</summary>
         public const int NormalLineCount = 2;
 
         /// <summary>Portrait command appended to each reaction line.</summary>
         public static string Portrait(ReplyTone tone) => tone switch
         {
-            ReplyTone.Polite => "$h",
+            ReplyTone.Polite or ReplyTone.Apologise => "$h",
             ReplyTone.Dismissive => "$s",
             _ => "$a"
         };
@@ -55,7 +73,8 @@ namespace RudeDialogueChoices
         {
             ReplyTone.Polite => config.PoliteFriendship,
             ReplyTone.Dismissive => config.DismissiveFriendship,
-            _ => config.RudeFriendship
+            ReplyTone.Rude => config.RudeFriendship,
+            _ => 0
         };
 
         /// <summary>Friendship change for a reply to a villager, including their personality when enabled.</summary>

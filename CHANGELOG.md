@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Grudges and apologies: after a dismissive or rude reply a villager stays upset for two or four days, and your next prompts add an Apologise choice that earns back half of the friendship the reply cost. Villagers have their own apology and forgiveness lines, with Grudges and Apology refund settings.
 - Hand-written reply choices and reactions for all 34 vanilla villagers, with two lines per tone that rotate by day.
 - Per-villager close relationship reactions for dating partners, spouses and roommates.
 - Six personality traits that adjust friendship changes for replies, with a Personality shifts setting.

@@ -41,17 +41,12 @@ jobs:
           python3 - "$version" <<'PY'
           import json
           import sys
-          import xml.etree.ElementTree as ET
           from pathlib import Path
 
           want = sys.argv[1]
           manifest = json.loads(Path("RudeDialogueChoices/manifest.json").read_text(encoding="utf-8"))["Version"]
-          csproj = ET.parse("RudeDialogueChoices/RudeDialogueChoices.csproj").getroot()
-          csproj_version = next((node.text for node in csproj.iter() if node.tag.rsplit("}", 1)[-1] == "Version"), None)
           if manifest != want:
               sys.exit(f"manifest.json Version {manifest} does not match tag {want}")
-          if csproj_version != want:
-              sys.exit(f"RudeDialogueChoices.csproj Version {csproj_version} does not match tag {want}")
           PY
       - name: Publish GitHub release
         env:

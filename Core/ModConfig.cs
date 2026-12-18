@@ -27,6 +27,12 @@ namespace RudeDialogueChoices
         /// <summary>Whether the villager shows an emote bubble after a dismissive or rude reply.</summary>
         public bool ShowEmote { get; set; } = true;
 
+        /// <summary>Whether a villager stays upset for a few days after a dismissive or rude reply, and accepts an apology.</summary>
+        public bool Grudges { get; set; } = true;
+
+        /// <summary>Percentage from 0 to 100 of the friendship an apology earns back.</summary>
+        public int ApologyRefundPercent { get; set; } = 50;
+
         /// <summary>Internal NPC names that never get reply choices.</summary>
         public List<string> ExcludedNpcs { get; set; } = new();
 
@@ -38,6 +44,7 @@ namespace RudeDialogueChoices
             else if (this.ChanceToAsk > 1)
                 this.ChanceToAsk = 1;
 
+            this.ApologyRefundPercent = Math.Clamp(this.ApologyRefundPercent, 0, 100);
             this.ExcludedNpcs = ConfigList.NormalizeNames(this.ExcludedNpcs);
         }
     }

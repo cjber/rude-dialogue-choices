@@ -87,6 +87,8 @@ namespace RudeDialogueChoices
         /// <summary>Friendship point adjustment for a villager's personality and tone.</summary>
         public static int PersonalityAdjustment(string? npcName, ReplyTone tone)
         {
+            if (tone == ReplyTone.Apologise)
+                return 0;
             NpcPersonality personality = PersonalityOf(npcName);
             return personality switch
             {

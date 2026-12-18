@@ -8,7 +8,7 @@ SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that adds polite, 
 - Gate (tests, build mod, package `dist/`): `scripts/gate.sh`
 - Tests only (no game install needed): `SKIP_MOD_BUILD=1 scripts/gate.sh`
 - Capture and SMAPI harness: `scripts/capture.sh` runs the mod and the test-only `tests/capture/` helper on Xvfb with a repo-local profile and a fresh farm created at runtime (no save files in the repo), checks reply lines, friendship changes, heart-event state and festival lines, and rebuilds `docs/screenshots/`.
-- Release: bump `Version` in `RudeDialogueChoices/manifest.json` and `RudeDialogueChoices/RudeDialogueChoices.csproj`, move the `CHANGELOG.md` entries under the new version, run the gate, push a signed `vX.Y.Z` tag to `main`, then attach `dist/rude-dialogue-choices.zip` to the GitHub release with `gh release upload`.
+- Release: bump `Version` in `RudeDialogueChoices/manifest.json` (the only place the version lives), move the `CHANGELOG.md` entries under the new version, run the gate, push a signed `vX.Y.Z` tag to `main`, then attach `dist/rude-dialogue-choices.zip` to the GitHub release with `gh release upload`.
 
 ## Conventions
 

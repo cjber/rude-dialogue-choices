@@ -12,3 +12,9 @@ The optional in-game settings screen uses the API of [Generic Mod Config Menu](h
 The tests use xunit 2.9.3 and xunit.runner.visualstudio 4.0.2 (Apache-2.0), and Microsoft.NET.Test.Sdk 18.13.0 (MIT).
 
 No peon.gg request is recorded for this mod.
+
+## Player requests
+
+Built from the following peon.gg player requests:
+
+- [Add rude dialogue choices for NPCs](https://peon.gg/requests/163) (peon.gg #163)

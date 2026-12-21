@@ -120,7 +120,7 @@ public sealed class CaptureMod : Mod
             case 4:
                 this.LogQuestion("Lewis", new[]
                 {
-                    "Good morning, Mayor Lewis. Busy day?",
+                    "Hello, Mayor Lewis. Busy day?",
                     "I can't stop to talk.",
                     "Your shorts are ridiculous."
                 });

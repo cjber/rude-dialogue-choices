@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "ef43108c0bae67eca3f8b0ccadc9f9e732b3da4f337ae61b3eeab4fe7a62f771",
+  "input_digest": "b12cd4937aad5e32448ae1e3d98dfe9bf4144cfc3cf56eb36424ae2c6f10d99d",
   "digest_scheme": 3,
-  "source_commit": "6ed977f3e2253653532529079e945080ef5e3955",
+  "source_commit": "9f59b32ad6c9a9942ef68faa2455b9443bc09c01",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T23:19:39Z"
+    "finished_at": "2026-12-21T18:40:33Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T23:19:55Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-21T18:41:29Z",
     "coverage": {
       "verdict": "pass",
       "note": "Covers the reply menu, rude and close reactions, grudge prompt and apology, heart-event and festival variants and the settings."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/apology-accepted.png",
       "kind": "capture",
-      "sha256": "b56d6ae4b5992dd238eb74c79dea916dd1b84c4adbf6c79076b187230c74e859",
+      "sha256": "f2d8878bc1a8479b0fd9c622a05df5745d303965bc528f2de539453a9c2c7e22",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/apology-choices.png",
       "kind": "capture",
-      "sha256": "5624e29555906bf203edc494b2a726db27b15745038b1b7e7577de1c94cf24fe",
+      "sha256": "fc29bfef0753c1247b526495574bdbfc1eede8a3c4e136754cc79ba1f42b1dda",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "0c7a3edeed25035ef688a2d1015624efa4da46169e64a583fd7f0b42f34537ba",
+      "sha256": "305c02f52b25d71b74167516f40fcf42c3fd9dde6ae535f99f92f93aa8e0ddf8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "96f717e157c01316013362567fd9f691bf37994b6f189da793fa048521d43d43",
+      "sha256": "fb810b75f7c25ded56bb231a49404b6c30aca723c2f740a2ebfa5098c233b253",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "215b4bd31f0bc9049f61c9731c5b7d4b006ac9c696fa57784811c64d5ef7a861",
+      "sha256": "3312c781be1cba9e9f24dc88cda3400d1447c174e331a3cc8b9906f2aa27c49d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "2234f97fd1157ca8d42d0db1d4a1fffe8e1bf92a07615123ff9ded23d859b5cd",
+      "sha256": "dd3bbc71be69f349a4f1a3649ac27ff0ad7c8f045e6c96ef39866a433e944716",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "effd52650337b9ac91909f1b0e4ddd18f029bcfe56afe187950e3e809df9f3f0",
+      "sha256": "be6457fc33bfda92570ffb9bcb7234167cdf5b9af253ff9f0628a1f0b971a686",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Three-choice prompt over the Town square, clean frame."
+      "note": "The player can greet Lewis at 10 am without a time-specific opening. All three replies fit the box."
     },
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "11a291ff91057ca61a05d844de70f0c2e7e73359fa0cbc5367661b8369695b31",
+      "sha256": "f840eada45c448d8df24f5d40fc15543c2249983a5d12e13ae563df323dd44bb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

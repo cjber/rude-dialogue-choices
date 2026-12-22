@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "9f628f8adf9c9f9ed9b714d085fc6a58173386a787e40404f3b2ee7522c991ef",
+  "input_digest": "670e42d46001dd98e0774f57c8e81d1c0d9cc862cc08f372145b6b03e07e7b42",
   "digest_scheme": 3,
-  "source_commit": "3eaefcf28fa60d4a1a8dfc3969d9101c20859319",
+  "source_commit": "eba16fe6c0ea72fb4be5fca2cf47c27ec914af9a",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T20:53:58Z"
+    "finished_at": "2026-12-22T22:43:03Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T20:54:10Z",
+    "reviewed_at": "2026-12-22T22:43:13Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows the choices, both reactions, the apology path, heart-event and festival variants and settings."
+      "note": "The gallery shows reply choices, reactions, the apology path, a festival variant and settings."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/apology-accepted.png",
       "kind": "capture",
-      "sha256": "462a07e711973f94b1dfd4b634f88118b363ef96ca44ce154376a6ad2b1a9ce2",
+      "sha256": "e14cb9f11dad99e1054e0a95cab0c1723f468f50c6dfc04495d1503c331e1e8c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lewis accepts the apology, line and name plate in frame."
+      "note": "Lewis accepts the apology with a smiling portrait."
     },
     {
       "path": "docs/screenshots/apology-choices.png",
       "kind": "capture",
-      "sha256": "1b4cdef53e93cc9b092af897ec3e8fe5efcd9d9c910910e68fbe932417008b40",
+      "sha256": "3ee8c55425318ceeeaab9bf17acdf928e1fb9d7626b1ced892fffc33108b3db2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Grudge prompt with all four replies fully visible under the mod title."
+      "note": "The grudge question offers four replies including an apology."
     },
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "2fbf6d904486b5592838dfaccfc606b0b2745e6d51c0658aa7d6056a48615b13",
+      "sha256": "19eb12dd425690e0b35723e0d27032eaa2ef809fc7b846b1e8d94c2252e34dbf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Abigail hurt reaction at the saloon, fully framed."
+      "note": "Abigail answers with her angry portrait and name."
     },
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "ec2b4b2b069b970dc193a77addbb1763a1b6694ce4181ec9f24605bf34ff1d4f",
+      "sha256": "2da8415c343d111b3e418116dbac3fe51e8857abb343e480f7d7a1170935207e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Festival prompt with three replies in the festival scene."
+      "note": "Festival wording for Sam with three replies."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "c1bba0bb491ba380d30d74ee278430284c898ed0197557a44c7d49c0801df072",
+      "sha256": "9507f920768519610ba2450891d872eca03a0967d7ea926f2e23ebef313051d2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Settings page with its Save row in frame."
+      "note": "Ask chance, friendship values, grudges and refund are all readable."
     },
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "caa8bad6546099796c984067dba970eaf3ac403417b3e275002d4314af390b23",
+      "sha256": "b07890f5b6e0cab5f5ebe35d96401d8f2e2e3112a3f117e7004bb177c07bc96a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Haley angry line on the beach, fully framed."
+      "note": "Haley answers with her angry portrait on the beach."
     },
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "a2f1a25441b424e1623010b2c44e0c0ff25bf26c3facf97a075ac1c72f8e8fdc",
+      "sha256": "f31fad9850baafa67a664bcbe52801c27ceb3e0f545396f9f6ebb11b6eb830a8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Three replies to Lewis all fit the box."
+      "note": "Three replies to Lewis read clearly under the question."
     },
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "0c72a3e9eb5e33a162255175985228249663fc7cee6884e3ae9a27a5f4d597d4",
+      "sha256": "b288c625c80985e8f6869bbf41e1d00085dcdb41157ba709a30ffe55ef36af09",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,7 +144,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lewis annoyed reaction line readable."
+      "note": "Lewis answers a rude reply with his portrait and line fully in frame."
     },
     {
       "path": "media/icon-400.png",
@@ -153,7 +153,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Unchanged icon, reads at small size."
+      "note": "A speech bubble with a jagged red line reads at thumbnail size."
     }
   ]
 }

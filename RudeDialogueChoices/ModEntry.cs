@@ -424,7 +424,7 @@ namespace RudeDialogueChoices
             string key = tone == ReplyTone.Apologise
                 ? ReplyRules.ApologyReactionKey(npc.Name, closeRelationship)
                 : ReplyRules.ReactionKey(npc.Name, tone, ReplyRules.LineIndex(npc.Name, day, tone, context), closeRelationship, context);
-            string text = this.Helper.Translation.Get(key) + ReplyRules.Portrait(tone);
+            string text = this.Helper.Translation.Get(key) + ReplyRules.Portrait(tone, npc.Name);
 
             if (ReplyRules.Emote(tone, this.config.ShowEmote) is int emote)
                 npc.doEmote(emote);

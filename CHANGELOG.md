@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Abigail's rude reaction no longer refers to earlier conversations about the mines, which a new farmer has not had.
 - Abigail's apology no longer says "yesterday" when the grudge is two or more days old.
+- Rude replies to Pam, Pierre, Marnie, Jodi and Jas show a face instead of a blank portrait.
 
 ## [1.1.0] - 2026-12-18
 

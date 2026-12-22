@@ -47,12 +47,18 @@ namespace RudeDialogueChoices
         /// <summary>Number of normal reply and reaction lines written per tone for each villager.</summary>
         public const int NormalLineCount = 2;
 
-        /// <summary>Portrait command appended to each reaction line.</summary>
-        public static string Portrait(ReplyTone tone) => tone switch
+        /// <summary>Portrait command appended to a villager's reaction line.</summary>
+        public static string Portrait(ReplyTone tone, string npcName) => tone switch
         {
             ReplyTone.Polite or ReplyTone.Apologise => "$h",
             ReplyTone.Dismissive => "$s",
-            _ => "$a"
+            // These vanilla portrait sheets have filler where the angry face usually is.
+            _ => npcName switch
+            {
+                "Jas" or "Jodi" or "Pam" or "Pierre" => "$u",
+                "Marnie" => "$s",
+                _ => "$a"
+            }
         };
 
         /// <summary>Vanilla emote index shown above the villager, or null for none.</summary>

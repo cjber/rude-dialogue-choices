@@ -128,9 +128,12 @@ public class ReplyRulesTests
     [Fact]
     public void PortraitAndEmoteMatchTone()
     {
-        Assert.Equal("$h", ReplyRules.Portrait(ReplyTone.Polite));
-        Assert.Equal("$s", ReplyRules.Portrait(ReplyTone.Dismissive));
-        Assert.Equal("$a", ReplyRules.Portrait(ReplyTone.Rude));
+        Assert.Equal("$h", ReplyRules.Portrait(ReplyTone.Polite, "Abigail"));
+        Assert.Equal("$s", ReplyRules.Portrait(ReplyTone.Dismissive, "Abigail"));
+        Assert.Equal("$a", ReplyRules.Portrait(ReplyTone.Rude, "Abigail"));
+        // No angry face in these vanilla sheets.
+        foreach (string name in new[] { "Jas", "Jodi", "Marnie", "Pam", "Pierre" })
+            Assert.NotEqual("$a", ReplyRules.Portrait(ReplyTone.Rude, name));
         Assert.Null(ReplyRules.Emote(ReplyTone.Polite, true));
         Assert.Equal(28, ReplyRules.Emote(ReplyTone.Dismissive, true));
         Assert.Equal(12, ReplyRules.Emote(ReplyTone.Rude, true));

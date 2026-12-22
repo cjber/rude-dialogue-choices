@@ -122,7 +122,7 @@ public class GrudgeBookTests
     {
         var config = new ModConfig();
         Assert.Equal(0, ReplyRules.FriendshipDelta(config, "Penny", ReplyTone.Apologise));
-        Assert.Equal("$h", ReplyRules.Portrait(ReplyTone.Apologise));
+        Assert.Equal("$h", ReplyRules.Portrait(ReplyTone.Apologise, "Pam"));
         Assert.Null(ReplyRules.Emote(ReplyTone.Apologise, true));
         Assert.True(ReplyRules.TryParseTone("Apologise", out ReplyTone tone));
         Assert.Equal(ReplyTone.Apologise, tone);

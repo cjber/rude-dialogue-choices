@@ -186,6 +186,16 @@ public class ReplyRulesTests
     }
 
     [Fact]
+    public void ApologiesDoNotNameADay()
+    {
+        // A grudge lasts two or four days, so the apology cannot say when the reply happened.
+        string path = Path.Combine(RepoRoot(), "RudeDialogueChoices", "i18n", "default.json");
+        var keys = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))!;
+        foreach (var pair in keys.Where(p => p.Key.Contains(".Apologise")))
+            Assert.DoesNotContain("yesterday", pair.Value, System.StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void VillagerLinesAreNotSharedBetweenVillagers()
     {
         string path = Path.Combine(RepoRoot(), "RudeDialogueChoices", "i18n", "default.json");

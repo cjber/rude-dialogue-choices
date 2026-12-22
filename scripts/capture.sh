@@ -110,8 +110,7 @@ win=""
 for _ in $(seq 1 60); do
   candidate=$(xdotool search --onlyvisible --name 'Stardew Valley' 2>/dev/null | head -1 || true)
   if [ -n "$candidate" ] \
-    && xdotool windowmove "$candidate" 0 0 2>/dev/null \
-    && xdotool windowsize "$candidate" 1600 900 2>/dev/null; then
+    && xdotool windowmove "$candidate" 0 0 2>/dev/null; then
     win="$candidate"
     break
   fi

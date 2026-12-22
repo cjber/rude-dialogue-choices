@@ -72,6 +72,9 @@ fi
 rm -rf "$MODS" "$DATA" "$SHOTS"
 mkdir -p "$MODS/RudeDialogueChoices" "$MODS/RudeDialogueChoicesCapture" "$MODS/GenericModConfigMenu" \
   "$DATA/StardewValley" "$SHOTS"
+# Use borderless mode so the game renders at the Xvfb window size instead of the 1280x720 default.
+printf '<StartupPreferences><windowMode>1</windowMode></StartupPreferences>\n' \
+  > "$DATA/StardewValley/startup_preferences"
 out=RudeDialogueChoices/bin/Release/net6.0
 cp "$out/RudeDialogueChoices.dll" RudeDialogueChoices/manifest.json "$MODS/RudeDialogueChoices/"
 cp -a RudeDialogueChoices/i18n "$MODS/RudeDialogueChoices/"

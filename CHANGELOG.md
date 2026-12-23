@@ -4,8 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-23
+
 ### Fixed
 
+- Replies in a first chat no longer assume the time of day, such as "Good morning" in the evening, and Clint and Lewis now answer the question you ask.
 - Abigail's rude reaction no longer refers to earlier conversations about the mines, which a new farmer has not had.
 - Abigail's apology no longer says "yesterday" when the grudge is two or more days old.
 - Rude replies to Pam, Pierre, Marnie, Jodi and Jas show a face instead of a blank portrait.

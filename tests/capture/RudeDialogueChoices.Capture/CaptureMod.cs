@@ -341,7 +341,7 @@ public sealed class CaptureMod : Mod
                 this.LogQuestion("Sam", new[]
                 {
                     "Are you enjoying the festival, Sam?",
-                    "I'm just checking out the food.",
+                    "I'm not looking for company, Sam.",
                     "This festival is kind of lame."
                 });
                 this.TakeScreenshot("festival-variant");

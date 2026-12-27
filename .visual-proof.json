@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "3137626c7b0cc08681faf144862ca2e7ebe48bcab6e0f1a8cdfa8d8cb9857a68",
+  "input_digest": "8d8e30c4d032e0964e6ae3f4977a429f5e2e3fd658697bac22ebc8d36aa129f1",
   "digest_scheme": 4,
-  "source_commit": "274305c36fa95ec2979cfe8c15ca5d9a6b8e7d5d",
+  "source_commit": "8b8b2a0e69ceb6e759ff80f02400dcf65366d708",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-27T01:43:37Z"
+    "finished_at": "2026-12-27T01:45:57Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-27T01:43:51Z",
+    "reviewed_at": "2026-12-27T01:46:12Z",
     "coverage": {
       "verdict": "pass",
       "note": "Lewis shows daily replies, reactions, grudges and apologies. Abigail and Haley cover close friends and heart events. Sam shows all three festival choices and the settings page shows the friendship values."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/apology-accepted.png",
       "kind": "capture",
-      "sha256": "eac847c9185b9bd179a8fd1879a85f9d5cbad6498be5073cab00004452f630f1",
+      "sha256": "0a3eaf47f2ec464a4ac9164451854006b702e93c0f6ec19d898a8fd432907787",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/apology-choices.png",
       "kind": "capture",
-      "sha256": "378466400161fd8a12e36d0bbf9e632380d301335a034ebce805389b5f888bd3",
+      "sha256": "01f63ec4a07f26b37a0b1e5d64f5b758575486857de7b9d6fe13aa426fe9e8d9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "dcd43ac4081493feeac8e57177e5a7713e4e9f8b25424f7150399487ca769477",
+      "sha256": "2218df079cc65dfbaf009cbaf4038b4326e057484794cb3cccfefae000c9e71d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "f07afcc7c64798d8cbdb1f7df34f9f87912194dae066fcd74dd2cea8c2082b76",
+      "sha256": "550abe7cc09ca0253615301494f8dc77b471d4a0912b37e387d3ac69b95a4ae2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "73f3536cceecad5ff733d06e445260f2800556e68cb3d88a75790994e8e80185",
+      "sha256": "8594a330eed93eb13b5e9da6f5397e47d033481e0d0327f5e0c7f049992f013a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "a89dbea759e253990f7c45cd794e90dd55a5e63dd1e407fabe01586b2d9cf2f1",
+      "sha256": "7cedc7ded5952ebf4f74d220dcc0e653ce934091ebe9dca846e8a03d30c2512a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "267277097802aabcca00dd589b8b17b6d4508929027e700dba824328ac881a4a",
+      "sha256": "36e4f75843035a8096b3439a7ce34d5436b359d4a248613bae540a6646752c40",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "f42aa137134733c2df210b5a551d42646434be8dfb3ef3c289f7d43870297812",
+      "sha256": "463fe2a4cd3ac16149c79321a3e01a105c0805baa134e5972f826e59e08f289a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

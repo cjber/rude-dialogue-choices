@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- At festivals, the middle reply makes it clearer when you're brushing someone off. Villagers react to the snub.
+
 ## [1.1.1] - 2026-12-23
 
 ### Fixed

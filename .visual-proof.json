@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "670e42d46001dd98e0774f57c8e81d1c0d9cc862cc08f372145b6b03e07e7b42",
-  "digest_scheme": 3,
-  "source_commit": "eba16fe6c0ea72fb4be5fca2cf47c27ec914af9a",
+  "input_digest": "8d8e30c4d032e0964e6ae3f4977a429f5e2e3fd658697bac22ebc8d36aa129f1",
+  "digest_scheme": 4,
+  "source_commit": "8b8b2a0e69ceb6e759ff80f02400dcf65366d708",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T22:43:03Z"
+    "finished_at": "2026-12-27T01:45:57Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T22:43:13Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-27T01:46:12Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows reply choices, reactions, the apology path, a festival variant and settings."
+      "note": "Lewis shows daily replies, reactions, grudges and apologies. Abigail and Haley cover close friends and heart events. Sam shows all three festival choices and the settings page shows the friendship values."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/apology-accepted.png",
       "kind": "capture",
-      "sha256": "e14cb9f11dad99e1054e0a95cab0c1723f468f50c6dfc04495d1503c331e1e8c",
+      "sha256": "0a3eaf47f2ec464a4ac9164451854006b702e93c0f6ec19d898a8fd432907787",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/apology-choices.png",
       "kind": "capture",
-      "sha256": "3ee8c55425318ceeeaab9bf17acdf928e1fb9d7626b1ced892fffc33108b3db2",
+      "sha256": "01f63ec4a07f26b37a0b1e5d64f5b758575486857de7b9d6fe13aa426fe9e8d9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "19eb12dd425690e0b35723e0d27032eaa2ef809fc7b846b1e8d94c2252e34dbf",
+      "sha256": "2218df079cc65dfbaf009cbaf4038b4326e057484794cb3cccfefae000c9e71d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "2da8415c343d111b3e418116dbac3fe51e8857abb343e480f7d7a1170935207e",
+      "sha256": "550abe7cc09ca0253615301494f8dc77b471d4a0912b37e387d3ac69b95a4ae2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Festival wording for Sam with three replies."
+      "note": "All three choices fit. The middle option tells Sam the player wants no company at the Egg Festival."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "9507f920768519610ba2450891d872eca03a0967d7ea926f2e23ebef313051d2",
+      "sha256": "8594a330eed93eb13b5e9da6f5397e47d033481e0d0327f5e0c7f049992f013a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "b07890f5b6e0cab5f5ebe35d96401d8f2e2e3112a3f117e7004bb177c07bc96a",
+      "sha256": "7cedc7ded5952ebf4f74d220dcc0e653ce934091ebe9dca846e8a03d30c2512a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "f31fad9850baafa67a664bcbe52801c27ceb3e0f545396f9f6ebb11b6eb830a8",
+      "sha256": "36e4f75843035a8096b3439a7ce34d5436b359d4a248613bae540a6646752c40",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "b288c625c80985e8f6869bbf41e1d00085dcdb41157ba709a30ffe55ef36af09",
+      "sha256": "463fe2a4cd3ac16149c79321a3e01a105c0805baa134e5972f826e59e08f289a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "8d8e30c4d032e0964e6ae3f4977a429f5e2e3fd658697bac22ebc8d36aa129f1",
+  "input_digest": "bb41ff47cd943c0981ff6132a31d31bf8f3ce642abc2c1e6f147a46c738b4c8c",
   "digest_scheme": 4,
-  "source_commit": "8b8b2a0e69ceb6e759ff80f02400dcf65366d708",
+  "source_commit": "33fc7edc59fd1871023123741a81cc613ac46203",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-27T01:45:57Z"
+    "finished_at": "2026-12-29T18:59:10Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-27T01:46:12Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2026-12-29T20:08:07Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Lewis shows daily replies, reactions, grudges and apologies. Abigail and Haley cover close friends and heart events. Sam shows all three festival choices and the settings page shows the friendship values."
+      "note": "Lewis shows replies, reactions, a grudge and the apology; Abigail and Haley cover close partners and heart events; Sam shows the festival choices; the settings page shows the friendship values."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/apology-accepted.png",
       "kind": "capture",
-      "sha256": "0a3eaf47f2ec464a4ac9164451854006b702e93c0f6ec19d898a8fd432907787",
+      "sha256": "55baa4ef145109cca7e90f5e458dfad96fbaae266d37e32c32d56a840345342c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lewis accepts the apology with a smiling portrait."
+      "note": "Lewis accepts the apology with a smiling portrait"
     },
     {
       "path": "docs/screenshots/apology-choices.png",
       "kind": "capture",
-      "sha256": "01f63ec4a07f26b37a0b1e5d64f5b758575486857de7b9d6fe13aa426fe9e8d9",
+      "sha256": "73b8880d815d7b3a6cdfd715d9fb5c8258710a74c4f45c35e359d13ad3f57a8e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The grudge question offers four replies including an apology."
+      "note": "Four choices with the apology last, Lewis and the farmer in view above the box"
     },
     {
       "path": "docs/screenshots/close-reaction.png",
       "kind": "capture",
-      "sha256": "2218df079cc65dfbaf009cbaf4038b4326e057484794cb3cccfefae000c9e71d",
+      "sha256": "0d67ec704d6c3775c7704008d228ba6498fe22374271908b5c09a721d80bbdab",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Abigail answers with her angry portrait and name."
+      "note": "Abigail's dating partner line with her angry portrait and emote"
     },
     {
       "path": "docs/screenshots/festival-variant.png",
       "kind": "capture",
-      "sha256": "550abe7cc09ca0253615301494f8dc77b471d4a0912b37e387d3ac69b95a4ae2",
+      "sha256": "119101727a5aec2ea007b62dc77602b4bde521088797b96ab5242e64c9500117",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All three choices fit. The middle option tells Sam the player wants no company at the Egg Festival."
+      "note": "Three festival replies to Sam at the Flower Dance"
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "8594a330eed93eb13b5e9da6f5397e47d033481e0d0327f5e0c7f049992f013a",
+      "sha256": "769208c3769cb5385aca7d204e782843f8ceb7a023f822346cc060a24736abb0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Ask chance, friendship values, grudges and refund are all readable."
+      "note": "First settings page, every label and value readable"
     },
     {
       "path": "docs/screenshots/heart-event-variant.png",
       "kind": "capture",
-      "sha256": "7cedc7ded5952ebf4f74d220dcc0e653ce934091ebe9dca846e8a03d30c2512a",
+      "sha256": "6c8452cd15854e99c7267c24b5abad124e97bffa8aade1c409fb332842d5012e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Haley answers with her angry portrait on the beach."
+      "note": "Haley's reaction on the beach with her angry portrait"
     },
     {
       "path": "docs/screenshots/reply-choices.png",
       "kind": "capture",
-      "sha256": "36e4f75843035a8096b3439a7ce34d5436b359d4a248613bae540a6646752c40",
+      "sha256": "9e388e40853b5132a84353bd22b5386ab053e368c3ff493c86320ff1505e75a9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Three replies to Lewis read clearly under the question."
+      "note": "Three reply choices to Lewis outside the shop"
     },
     {
       "path": "docs/screenshots/rude-reaction.png",
       "kind": "capture",
-      "sha256": "463fe2a4cd3ac16149c79321a3e01a105c0805baa134e5972f826e59e08f289a",
+      "sha256": "c337cbe68c5e329476da95a8cbcbf14522771ac0ac668c6af35b7abb496140c0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,7 +144,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lewis answers a rude reply with his portrait and line fully in frame."
+      "note": "Lewis answers a rude reply with an angry emote"
     },
     {
       "path": "media/icon-400.png",
@@ -153,7 +153,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "A speech bubble with a jagged red line reads at thumbnail size."
+      "note": "A speech bubble with a jagged red line, clear at thumbnail size"
     }
   ]
 }

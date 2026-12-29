@@ -58,6 +58,10 @@ Every value is in Generic Mod Config Menu when it is installed, or in `config.js
 
 The mod's page in Generic Mod Config Menu.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Needs Stardew Valley 1.6.15 and SMAPI 4.5.2 or later. Works in single-player, split-screen and multiplayer: install it on each computer that joins the save, and each player answers for their own chats. The mod adds no items, and removing it leaves saves loadable.

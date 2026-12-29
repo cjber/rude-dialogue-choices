@@ -101,6 +101,10 @@ Without Generic Mod Config Menu, run the game once to create `Mods/RudeDialogueC
 
 `ChanceToAsk` is clamped to 0 and 1 when the config loads.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Rude Dialogue Choices works in single-player, split-screen and multiplayer. Install the mod on each computer that joins the save so every player gets reply choices; each player answers for their own chat and friendship change, and progress is tracked per player.
